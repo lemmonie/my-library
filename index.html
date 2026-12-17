@@ -53,6 +53,7 @@ button{cursor:pointer}
 
 <style>
 header{max-width:1000px;margin:0 auto;padding:34px 20px 6px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+:lang(en) h1{font-family:var(--cin);letter-spacing:1px}
 .lat{font:500 13px/1 var(--cin);letter-spacing:3px;color:var(--gold);opacity:.85}
 h1{font:900 46px/1.05 var(--serif);margin:8px 0 0;letter-spacing:4px;filter:drop-shadow(0 2px 10px rgba(230,195,115,.35))}
 .orn{display:flex;align-items:center;gap:10px;margin-top:10px;color:var(--gold)}
@@ -78,24 +79,24 @@ nav.seg{max-width:1000px;margin:16px auto 0;padding:0 20px}
 .vt button[aria-pressed=true]{background:rgba(230,195,115,.22);color:var(--gold)}
 </style>
 <header>
-<div><div class="lat">BIBLIOTHECA</div><h1 class="gilt">我的書房</h1><div class="orn" aria-hidden="true"><i></i><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg><i></i></div><div class="sub" id="sub">書架準備緊…</div></div>
-<button class="ib" id="backupBtn" aria-label="備份同設定"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+<div><div class="lat">BIBLIOTHECA</div><h1 class="gilt" data-i="title">我的書房</h1><div class="orn" aria-hidden="true"><i></i><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg><i></i></div><div class="sub" id="sub">書架準備緊…</div></div>
+<button class="ib" id="setBtn" aria-label="設定" data-ia="settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
-<nav class="seg" aria-label="書單">
+<nav class="seg" aria-label="書單" data-ia="lists">
 <div class="segc" id="tabs">
-<button data-t="want" aria-pressed="true">待讀</button>
-<button data-t="reading" aria-pressed="false">閱讀中</button>
-<button data-t="done" aria-pressed="false">完讀</button>
+<button data-t="want" aria-pressed="true" data-i="tWant">待讀</button>
+<button data-t="reading" aria-pressed="false" data-i="tReading">閱讀中</button>
+<button data-t="done" aria-pressed="false" data-i="tDone">完讀</button>
 </div>
 </nav>
 <div class="tools">
-<label class="search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C9A24F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="搜尋書名或作者" aria-label="搜尋書名或作者"></label>
+<label class="search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C9A24F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="搜尋書名或作者" aria-label="搜尋書名或作者" data-ip="search" data-ia="search"></label>
 <span id="chips" style="display:flex;gap:8px">
-<button class="chip" data-f="all" aria-pressed="true">全部</button>
-<button class="chip" data-f="want" aria-pressed="false">想讀</button>
-<button class="chip" data-f="buy" aria-pressed="false">想買</button>
+<button class="chip" data-f="all" aria-pressed="true" data-i="all">全部</button>
+<button class="chip" data-f="want" aria-pressed="false" data-i="want">想讀</button>
+<button class="chip" data-f="buy" aria-pressed="false" data-i="buy">想買</button>
 </span>
-<span class="vt" id="vt" aria-label="顯示方式"><button data-v="spine" aria-pressed="true">書脊</button><button data-v="cover" aria-pressed="false">封面</button></span>
+<span class="vt" id="vt" aria-label="顯示方式" data-ia="viewAs"><button data-v="spine" aria-pressed="true" data-i="spine">書脊</button><button data-v="cover" aria-pressed="false" data-i="cover">封面</button></span>
 </div>
 
 <style>
@@ -141,7 +142,7 @@ img.cov{object-fit:cover;writing-mode:horizontal-tb;padding:0;background:#ccc}
 .note{font-size:13px;color:var(--mute);margin-top:26px;text-align:center}
 </style>
 <main id="main"><div class="empty"><b>書架準備緊</b>等一等…</div></main>
-<button class="fab" id="addBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>加書</button>
+<button class="fab" id="addBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-i="add">加書</span></button>
 
 <style>
 .scrim{position:fixed;inset:0;background:rgba(6,6,14,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:10;display:none;align-items:flex-end;justify-content:center}
@@ -170,6 +171,17 @@ img.cov{object-fit:cover;writing-mode:horizontal-tb;padding:0;background:#ccc}
 .big .ti{font:700 22px/1.3 var(--serif)}
 .meta{font-size:13px;color:#6B5639;margin-top:4px}
 .hint{font-size:13px;color:#6B5639;margin-top:8px}
+.dup{margin-top:8px;padding:10px 12px;border-radius:10px;background:#F7E1D6;border:1px solid #D9A08A;color:#6E1F2A;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dup button{border:0;background:#6E1F2A;color:#F6DE9C;border-radius:8px;min-height:36px;padding:0 12px;font-weight:700;flex:none}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.sec{margin-top:22px}
+.sec>h3{font:700 15px/1.2 var(--serif);letter-spacing:1px;margin:0 0 8px;color:#5B4630}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:8px 14px;background:#FFFBF0;border:1px solid #DCC9A0;border-radius:12px}
+.setrow+.setrow{margin-top:8px}
+.setrow .v{font-size:14px;color:#6B5639}
+.soon{font-size:12px;font-weight:700;color:#8A6A2A;border:1px solid #C9A24F;border-radius:999px;padding:3px 10px;flex:none}
+details.adv{margin-top:22px;border-top:1px solid rgba(168,128,47,.4);padding-top:10px}
+details.adv summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:#5B4630}
 .sug{border:1px solid #C9A24F;border-radius:12px;background:#FFFBF0;overflow:hidden;box-shadow:0 10px 24px rgba(60,35,10,.18)}
 .sgi{display:flex;gap:12px;align-items:center;width:100%;min-height:64px;padding:8px 12px;border:0;border-bottom:1px solid #EADCBC;background:none;text-align:start;color:var(--pink)}
 .sgi:last-child{border-bottom:0}
@@ -186,29 +198,89 @@ img.cov{object-fit:cover;writing-mode:horizontal-tb;padding:0;background:#ccc}
 const GB_KEY='AIzaSyCPVQHAY4SAZ40c4uqJILWJdKY6cnDxixA';
 const KEY='mylib-books-v1';
 const COLORS=[['#6E1F2A','#F3DFA8'],['#1E5A46','#F3DFA8'],['#1F2E57','#EBD49A'],['#9A6A1F','#2A1A0C'],['#4E2A55','#F1DDB0'],['#1D4F55','#F3DFA8'],['#4F4E20','#F5E6BE'],['#8A3A1E','#F7E2B8'],['#2C3242','#E6C98A'],['#D9C49A','#3A2416'],['#6B3F25','#F6E2B4'],['#2F4A26','#F0DCA4']];
-let books=[],tab='want',filt='all',q='',dbx=null,uid=null,cloud=false,ready=false,pendingDel=null,view='spine',newCover='',newCoverUrl='',apiDown=false,sugAbort=null,sugTimer=0,sugList=[];
+const I18N={
+yue:{_name:'廣東話',_html:'zh-Hant-HK',title:'我的書房',tWant:'待讀',tReading:'閱讀中',tDone:'完讀',lists:'書單',viewAs:'顯示方式',search:'搜尋書名或作者',all:'全部',want:'想讀',buy:'想買',readingS:'讀緊',done:'讀完',spine:'書脊',cover:'封面',add:'加書',settings:'設定',spineBuy:'買',
+yrDone:'今年讀完',yrPages:'今年頁數',avg:'平均評分',
+emptyWant:['書架仲係空嘅','喺Threads睇到想讀嘅書，撳右下角「加書」放上嚟'],emptyReading:['書桌上面冇書','喺待讀撳一本書，再撳「開始讀」，或者直接加一本讀緊嘅書'],emptyDone:['仲未有讀完嘅書','讀完一本記得畀星同寫兩句'],
+noHit:'搵唔到「{q}」',noHit2:'試吓第二個字',local:'書單只存喺呢部機。',pageOf:'第 {a} / {b} 頁',since:'由 {d} 開始',tapPages:'撳入去記低頁數',
+addT:'加書',cancel:'取消',fin:'完成',fTitle:'書名',fTitlePh:'打書名，會幫你搵',fAuthor:'作者（可以唔填）',covAuto:'封面會自動搵',covAuto2:'都可以撳呢度用自己張相',covFound:'封面已經搵到',covOwn:'用緊你自己張相',
+putTo:'放去',stWant:'想讀',stBuy:'想買',stReading:'讀緊',stDone:'讀完咗',fPages:'總頁數（可以唔填）',fSrc:'喺邊度見到',srcFriend:'朋友推介',srcShop:'書店',addGo:'加入書架',addGoDone:'加入並評分',
+dup:'呢本書已經喺你嘅「{s}」',dupOpen:'睇吓',sn_want:'想讀',sn_buy:'想買',sn_reading:'閱讀中',sn_done:'完讀',
+list:'清單',start:'開始讀',pNow:'讀到第幾頁',pAll:'總頁數',saveP:'更新頁數',finish:'讀完啦',rating:'評分',stars:'{n} 粒星',review:'短評',reviewPh:'讀完有咩感覺？',save:'儲存',reread:'再讀多次',del:'由書架移除',delC:'再撳一次確認移除',
+changeCov:'換封面',addCov:'加封面',autoCov:'自動搵封面',searching:'搵緊…',noCov:'書庫搵唔到呢本書嘅封面，可以撳封面用自己張相。',
+mFrom:'來自 {s}',mAdded:'{d} 加入',mStarted:'{d} 開始',mFinished:'{d} 讀完',
+edit:'修改',editT:'修改資料',editSave:'儲存修改',editHint:'揀錯咗書？重新打書名揀過，封面會跟住換。',
+errNet:'連唔到書庫。Claude 連結版本用唔到自動搵書，要用 GitHub Pages 版。',errKey:'{m}（已經用緊 API key）。新 key 有時要等幾分鐘先生效。',errNoKey:'{m}。可以喺設定加一個 Google Books API key。',gSt:'Google Books 回應錯誤（{s}）',gNet:'連唔到 Google Books',libSt:'書庫回應錯誤（{s}）',libNet:'連唔到書庫',
+syncFail:'未能同步，已存喺呢部機',badImg:'讀唔到呢張相',
+setT:'設定',lang:'語言',theme:'外觀主題',themeCur:'夜之圖書館',soon:'即將推出',music:'背景音樂',musicOff:'未有',data:'資料',cloudOn:'書單已經同你嘅 Claude 帳戶同步。',exp:'複製備份',expHint:'會將成個書單複製去剪貼簿，可以貼去備忘錄留底。換機時用「匯入備份」貼返入嚟。',imp:'匯入備份',impPh:'喺度貼上備份',impGo:'匯入',copied:'複製咗',copyFail:'複製唔到，請再試',impN:'匯入咗 {n} 本新書',impBad:'內容格式唔啱，匯入唔到',adv:'進階',keyL:'Google Books API key（可以唔填）',keyBuilt:'呢個網站已經內置咗 key，一般唔使填。',keyNone:'有 key 搵書同封面會穩定好多。',keyLocal:'填咗嘅 key 只會存喺呢部機。',keySave:'儲存 key',keySaved:'儲存咗',keyCleared:'已經清除 key'},
+zh:{_name:'書面語',_html:'zh-Hant',title:'我的書房',tWant:'待讀',tReading:'閱讀中',tDone:'已讀完',lists:'書單',viewAs:'顯示方式',search:'搜尋書名或作者',all:'全部',want:'想讀',buy:'想買',readingS:'閱讀中',done:'已讀',spine:'書脊',cover:'封面',add:'新增書籍',settings:'設定',spineBuy:'買',
+yrDone:'今年讀完',yrPages:'今年頁數',avg:'平均評分',
+emptyWant:['書架還是空的','在 Threads 看到想讀的書，按右下角「新增書籍」放上來'],emptyReading:['書桌上沒有書','在待讀點一本書，再按「開始閱讀」，或直接新增一本正在讀的書'],emptyDone:['還沒有讀完的書','讀完一本記得評分和寫幾句'],
+noHit:'找不到「{q}」',noHit2:'試試其他字詞',local:'書單只儲存在這部裝置。',pageOf:'第 {a} / {b} 頁',since:'於 {d} 開始',tapPages:'點進去記錄頁數',
+addT:'新增書籍',cancel:'取消',fin:'完成',fTitle:'書名',fTitlePh:'輸入書名，會自動搜尋',fAuthor:'作者（選填）',covAuto:'封面會自動搜尋',covAuto2:'也可以點這裡使用自己的照片',covFound:'已找到封面',covOwn:'正在使用你的照片',
+putTo:'加入',stWant:'想讀',stBuy:'想買',stReading:'正在閱讀',stDone:'已讀完',fPages:'總頁數（選填）',fSrc:'在哪裡看到',srcFriend:'朋友推薦',srcShop:'書店',addGo:'加入書架',addGoDone:'加入並評分',
+dup:'這本書已經在你的「{s}」',dupOpen:'查看',sn_want:'想讀',sn_buy:'想買',sn_reading:'閱讀中',sn_done:'已讀完',
+list:'清單',start:'開始閱讀',pNow:'目前頁數',pAll:'總頁數',saveP:'更新頁數',finish:'標記為讀完',rating:'評分',stars:'{n} 星',review:'短評',reviewPh:'讀完有甚麼感受？',save:'儲存',reread:'重讀',del:'從書架移除',delC:'再按一次確認移除',
+changeCov:'更換封面',addCov:'加入封面',autoCov:'自動搜尋封面',searching:'搜尋中…',noCov:'書庫找不到這本書的封面，可以點封面使用自己的照片。',
+mFrom:'來自 {s}',mAdded:'{d} 加入',mStarted:'{d} 開始',mFinished:'{d} 讀完',
+edit:'編輯',editT:'編輯資料',editSave:'儲存',editHint:'選錯了書？重新輸入書名再選，封面會一併更換。',
+errNet:'無法連線書庫。Claude 連結版本不支援自動搜尋，請使用 GitHub Pages 版本。',errKey:'{m}（已使用 API key）。新 key 可能需要幾分鐘才生效。',errNoKey:'{m}。可在設定加入 Google Books API key。',gSt:'Google Books 回應錯誤（{s}）',gNet:'無法連線 Google Books',libSt:'書庫回應錯誤（{s}）',libNet:'無法連線書庫',
+syncFail:'未能同步，已儲存在本機',badImg:'無法讀取這張照片',
+setT:'設定',lang:'語言',theme:'外觀主題',themeCur:'夜之圖書館',soon:'即將推出',music:'背景音樂',musicOff:'尚未提供',data:'資料',cloudOn:'書單已與你的 Claude 帳戶同步。',exp:'複製備份',expHint:'會把整份書單複製到剪貼簿，可貼到備忘錄保存。換裝置時用「匯入備份」貼回來。',imp:'匯入備份',impPh:'在此貼上備份',impGo:'匯入',copied:'已複製',copyFail:'無法複製，請再試',impN:'已匯入 {n} 本新書',impBad:'格式不正確，無法匯入',adv:'進階',keyL:'Google Books API key（選填）',keyBuilt:'本網站已內置 key，一般無需填寫。',keyNone:'有 key 會令搜尋和封面更穩定。',keyLocal:'填寫的 key 只會儲存在這部裝置。',keySave:'儲存 key',keySaved:'已儲存',keyCleared:'已清除 key'},
+en:{_name:'English',_html:'en',title:'My Library',tWant:'To Read',tReading:'Reading',tDone:'Finished',lists:'Lists',viewAs:'View as',search:'Search title or author',all:'All',want:'Want',buy:'To buy',readingS:'Reading',done:'Done',spine:'Spines',cover:'Covers',add:'Add book',settings:'Settings',spineBuy:'BUY',
+yrDone:'Read this year',yrPages:'Pages this year',avg:'Avg rating',
+emptyWant:['Your shelves are empty','Saw a book you like? Tap "Add book" to shelve it'],emptyReading:['Nothing on the desk','Open a book in To Read and tap "Start reading", or add one you are reading'],emptyDone:['No finished books yet','When you finish one, rate it and jot a few words'],
+noHit:'No match for "{q}"',noHit2:'Try another word',local:'Your list is saved on this device only.',pageOf:'Page {a} of {b}',since:'Started {d}',tapPages:'Tap to log your page',
+addT:'Add a book',cancel:'Cancel',fin:'Done',fTitle:'Title',fTitlePh:'Type a title to search',fAuthor:'Author (optional)',covAuto:'Cover is found automatically',covAuto2:'Or tap to use your own photo',covFound:'Cover found',covOwn:'Using your photo',
+putTo:'Add to',stWant:'Want',stBuy:'To buy',stReading:'Reading',stDone:'Finished',fPages:'Total pages (optional)',fSrc:'Where you found it',srcFriend:'Friend',srcShop:'Bookshop',addGo:'Add to shelf',addGoDone:'Add and rate',
+dup:'Already on your "{s}" list',dupOpen:'Open',sn_want:'Want to read',sn_buy:'To buy',sn_reading:'Reading',sn_done:'Finished',
+list:'List',start:'Start reading',pNow:'Current page',pAll:'Total pages',saveP:'Update page',finish:'Mark as finished',rating:'Rating',stars:'{n} stars',review:'Short review',reviewPh:'How did it feel?',save:'Save',reread:'Read again',del:'Remove from shelf',delC:'Tap again to remove',
+changeCov:'Change cover',addCov:'Add cover',autoCov:'Find cover',searching:'Searching…',noCov:'No cover found. Tap the cover to use your own photo.',
+mFrom:'From {s}',mAdded:'Added {d}',mStarted:'Started {d}',mFinished:'Finished {d}',
+edit:'Edit',editT:'Edit details',editSave:'Save changes',editHint:'Picked the wrong book? Retype the title and choose again; the cover follows.',
+errNet:"Can't reach the book database. Use the GitHub Pages version.",errKey:'{m} (API key in use). A new key can take a few minutes to work.',errNoKey:'{m}. Add a Google Books API key in Settings.',gSt:'Google Books error ({s})',gNet:"Can't reach Google Books",libSt:'Book database error ({s})',libNet:"Can't reach the book database",
+syncFail:"Couldn't sync; saved on this device",badImg:"Couldn't read that photo",
+setT:'Settings',lang:'Language',theme:'Theme',themeCur:'Night Library',soon:'Coming soon',music:'Background music',musicOff:'Not yet',data:'Data',cloudOn:'Synced with your Claude account.',exp:'Copy backup',expHint:'Copies your whole list to the clipboard so you can keep it in Notes. Use "Import backup" on a new device.',imp:'Import backup',impPh:'Paste a backup here',impGo:'Import',copied:'Copied',copyFail:"Couldn't copy, try again",impN:'Imported {n} new books',impBad:"That doesn't look like a backup",adv:'Advanced',keyL:'Google Books API key (optional)',keyBuilt:'This site has a built-in key; usually leave this blank.',keyNone:'A key makes search and covers more reliable.',keyLocal:'A key you enter is saved on this device only.',keySave:'Save key',keySaved:'Saved',keyCleared:'Key cleared'}
+};
+let lang='yue';try{const l=localStorage.getItem('mylib-lang');if(I18N[l])lang=l}catch(e){}
+const t=(k,v={})=>{let s=(I18N[lang][k]??I18N.yue[k]??k);if(typeof s!=='string')return s;return s.replace(/\{(\w+)\}/g,(_,x)=>v[x]??'')};
+let books=[],tab='want',filt='all',q='',dbx=null,uid=null,cloud=false,ready=false,pendingDel=null,view='spine',apiDown=false,lastErr='',gErr='';
 try{if(localStorage.getItem('mylib-view')==='cover')view='cover'}catch(e){}
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const okCover=c=>typeof c==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(c)&&c.length<300000;
 const okUrl=u=>typeof u==='string'&&u.length<700&&/^https:\/\/(books\.google\.com|books\.googleusercontent\.com|covers\.openlibrary\.org)\/[^\s"'<>]+$/.test(u);
 const hasCov=b=>okCover(b.cover)||okUrl(b.coverUrl);
+const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.codePointAt(0))|0;return Math.abs(h)};
+const look=b=>{const h=hash(b.title+b.id);const c=COLORS[h%COLORS.length];return{bg:c[0],fg:c[1],h:170+(h>>4)%46,w:Math.min(58,34+[...b.title].length*2+(h>>8)%6)}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmt=s=>{if(!s)return'';const p=s.split('-');return lang==='en'?MON[(+p[1]||1)-1]+' '+(+p[2]):(+p[1])+'月'+(+p[2])+'日'};
+const star=(on,s=28)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" fill="${on?'#D9A43A':'#DDD2BF'}"/></svg>`;
+const norm=s=>String(s||'').toLowerCase().normalize('NFKC').replace(/[\s《》〈〉「」『』“”"'‘’:：·・.,，。!！?？\-—_()（）\[\]【】]/g,'');
+function dupOf(title,author,exceptId){
+  const nt=norm(title),na=norm(author);if(!nt)return null;
+  return books.find(b=>b.id!==exceptId&&norm(b.title)===nt&&(!na||!norm(b.author)||norm(b.author)===na))||null;
+}
+
 function covHTML(b,extra=''){
   if(okCover(b.cover))return `<img class="cov" src="${b.cover}" alt="" ${extra}>`;
   const L=look(b);
   if(okUrl(b.coverUrl))return `<img class="cov" src="${esc(b.coverUrl)}" alt="" referrerpolicy="no-referrer" data-fb="${esc([...b.title].slice(0,7).join(''))}" data-bg="${L.bg}" data-fg="${L.fg}" ${extra}>`;
   return `<span class="cov" style="background:${L.bg};color:${L.fg}" ${extra}>${esc([...b.title].slice(0,7).join(''))}</span>`;
 }
+document.addEventListener('error',e=>{const im=e.target;if(im&&im.tagName==='IMG'&&im.dataset.fb!==undefined){const sp=document.createElement('span');sp.className=im.className;sp.style.background=im.dataset.bg;sp.style.color=im.dataset.fg;sp.textContent=im.dataset.fb;im.replaceWith(sp)}},true);
 function pickCover(cb){
   const inp=document.createElement('input');inp.type='file';inp.accept='image/*';
   inp.onchange=()=>{const f=inp.files&&inp.files[0];if(!f)return;const url=URL.createObjectURL(f);const im=new Image();
     im.onload=()=>{const W=300,H=450,s=Math.max(W/im.width,H/im.height);const cv=document.createElement('canvas');cv.width=W;cv.height=H;
       const x=cv.getContext('2d');const w=im.width*s,h=im.height*s;x.drawImage(im,(W-w)/2,(H-h)/2,w,h);URL.revokeObjectURL(url);
       let qy=.75,d=cv.toDataURL('image/jpeg',qy);while(d.length>120000&&qy>.35){qy-=.1;d=cv.toDataURL('image/jpeg',qy)}cb(d)};
-    im.onerror=()=>{URL.revokeObjectURL(url);toast('讀唔到呢張相')};im.src=url};
+    im.onerror=()=>{URL.revokeObjectURL(url);toast(t('badImg'))};im.src=url};
   inp.click();
 }
-const $=i=>document.getElementById(i);
-document.addEventListener('error',e=>{const im=e.target;if(im&&im.tagName==='IMG'&&im.dataset.fb!==undefined){const sp=document.createElement('span');sp.className=im.className;sp.style.background=im.dataset.bg;sp.style.color=im.dataset.fg;sp.textContent=im.dataset.fb;im.replaceWith(sp)}},true);
-let lastErr='',gErr='';
+
+/* ---- 搵書 ---- */
 const myKey=()=>{try{return localStorage.getItem('mylib-gbkey')||''}catch(e){return''}};
 const gkey=()=>myKey()||GB_KEY;
 const dedupe=arr=>{const seen=new Set();return arr.filter(x=>{const k=x.title+'|'+x.author;if(!x.title||seen.has(k))return false;seen.add(k);return true})};
@@ -230,50 +302,74 @@ async function ol(query,signal){
 }
 async function searchBooks(query,signal,plain){
   let g=null,eg=null,o=null,eo=null;
-  try{g=await gb(query,signal);gErr=''}catch(e){if(e.name==='AbortError')throw e;eg=e;gErr=e.st?`Google Books 回應錯誤（${e.st}）`:'連唔到 Google Books'}
+  try{g=await gb(query,signal);gErr=''}catch(e){if(e.name==='AbortError')throw e;eg=e;gErr=e.st?t('gSt',{s:e.st}):t('gNet')}
   if(g&&g.some(x=>x.img)){lastErr='';return dedupe(g)}
   try{o=await ol(plain||query,signal)}catch(e){if(e.name==='AbortError')throw e;eo=e}
-  if(!g&&!o){const st=(eg&&eg.st)||(eo&&eo.st);lastErr=st?`書庫回應錯誤（${st}）`:'連唔到書庫';const e=new Error(lastErr);e.net=!st;throw e}
+  if(!g&&!o){const st=(eg&&eg.st)||(eo&&eo.st);lastErr=st?t('libSt',{s:st}):t('libNet');const e=new Error(lastErr);e.net=!st;throw e}
   lastErr='';return dedupe([...(g||[]),...(o||[])]);
 }
 function errMsg(){
-  if(apiDown)return '連唔到書庫。Claude 連結版本用唔到自動搵書，要用 GitHub Pages 版。';
+  if(apiDown)return t('errNet');
   const m=lastErr||gErr;if(!m)return '';
-  if(gkey())return m+'（已經用緊 API key）。新 key 有時要等幾分鐘先生效；如果一直都係咁，檢查 Google Cloud 嘅網站限制同 Books API 有冇開。';
-  if(m)return m+'。Google Books 冇 API key 時好易俾佢限制，可以喺右上角「備份同設定」加一個免費 key，或者喺 index.html 頂部嘅 GB_KEY 加預設 key。';
-  return '';
+  return gkey()?t('errKey',{m}):t('errNoKey',{m});
+}
+async function findCover(title,author){
+  const res=await searchBooks('intitle:'+title+(author?' inauthor:'+author:''),undefined,title+(author?' '+author:''));
+  const nt=norm(title),like=x=>{const n=norm(x.title);return x.img&&n&&(n.includes(nt)||nt.includes(n))};
+  let hit=res.find(like);if(!hit&&author)hit=(await searchBooks(title,undefined,title)).find(like);
+  return hit||null;
 }
 async function autoCover(b){
-  try{const plain=b.title+(b.author?' '+b.author:'');
-    const res=await searchBooks('intitle:'+b.title+(b.author?' inauthor:'+b.author:''),undefined,plain);
-    let hit=res.find(x=>x.img);if(!hit&&b.author)hit=(await searchBooks(b.title,undefined,b.title)).find(x=>x.img);
+  try{const hit=await findCover(b.title,b.author);
     if(!hit)return gErr?'err':'none';const cur=books.find(x=>x.id===b.id);if(!cur||hasCov(cur))return 'ok';await put({...cur,coverUrl:hit.img,pages:cur.pages||hit.pages});return 'ok'}
   catch(e){if(e.net)apiDown=true;return 'err'}
 }
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.codePointAt(0))|0;return Math.abs(h)};
-const look=b=>{const h=hash(b.title+b.id);const c=COLORS[h%COLORS.length];return{bg:c[0],fg:c[1],h:170+(h>>4)%46,w:Math.min(58,34+[...b.title].length*2+(h>>8)%6)}};
-const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const fmt=s=>{if(!s)return'';const p=s.split('-');return (+p[1])+'月'+(+p[2])+'日'};
-const star=(on,s=28)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" fill="${on?'#D9A43A':'#DDD2BF'}"/></svg>`;
+/* 書名輸入加建議：ti 書名欄，box 建議框，hint 提示，onPick(建議) */
+function suggest(ti,box,hint,onPick,onType){
+  let timer=0,ab=null,list=[];
+  const hide=()=>{box.hidden=true;ti.setAttribute('aria-expanded','false')};
+  const showHint=()=>{const m=errMsg();hint.textContent=m;hint.hidden=!m};showHint();
+  ti.addEventListener('input',()=>{
+    onType&&onType();clearTimeout(timer);if(ab)ab.abort();const v=ti.value.trim();
+    if([...v].length<2||apiDown){hide();return}
+    timer=setTimeout(async()=>{
+      ab=new AbortController();
+      try{list=(await searchBooks(v,ab.signal)).slice(0,6)}catch(err){if(err.name!=='AbortError'){if(err.net)apiDown=true;showHint();hide()}return}
+      showHint();
+      if(!list.length||ti.value.trim()!==v){hide();return}
+      box.innerHTML=list.map((x,i)=>`<button type="button" class="sgi" role="option" data-i="${i}">${x.img?`<img src="${esc(x.img)}" alt="" referrerpolicy="no-referrer">`:'<span class="ph"></span>'}<span><b>${esc(x.title)}</b><span>${esc([x.author,x.year].filter(Boolean).join(' · '))}</span></span></button>`).join('');
+      box.hidden=false;ti.setAttribute('aria-expanded','true');
+    },320);
+  });
+  box.addEventListener('click',e=>{const it=e.target.closest('.sgi');if(!it)return;const x=list[+it.dataset.i];if(!x)return;ti.value=x.title;hide();onPick(x)});
+  ti.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+}
 
+/* ---- 儲存 ---- */
 function loadLocal(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
 function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(books))}catch(e){}}
 async function put(b){
   const i=books.findIndex(x=>x.id===b.id);if(i<0)books.push(b);else books[i]=b;saveLocal();render();
-  if(cloud){try{await dbx.doc('data/users/'+uid+'/'+b.id).set(b)}catch(e){toast('未能同步，已存喺呢部機')}}
+  if(cloud){try{await dbx.doc('data/users/'+uid+'/'+b.id).set(b)}catch(e){toast(t('syncFail'))}}
 }
 async function remove(id){
   books=books.filter(x=>x.id!==id);saveLocal();render();
   if(cloud){try{await dbx.doc('data/users/'+uid+'/'+id).delete()}catch(e){}}
 }
-function toast(t){$('sub').textContent=t}
+function toast(m){$('sub').textContent=m;setTimeout(subline,3000)}
 
+/* ---- 畫面 ---- */
+function applyLang(){
+  document.documentElement.lang=I18N[lang]._html;document.title=t('title');
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+  document.querySelectorAll('[data-ip]').forEach(e=>e.placeholder=t(e.dataset.ip));
+  document.querySelectorAll('[data-ia]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ia)));
+}
 function counts(){const c={want:0,buy:0,reading:0,done:0};books.forEach(b=>c[b.status]++);return c}
 function subline(){
   if(!ready)return;
   const c=counts();
-  $('sub').innerHTML=[['想讀',c.want],['想買',c.buy],['讀緊',c.reading],['讀完',c.done]].map(([k,v])=>`<span><b>${v}</b>${k}</span>`).join('<i aria-hidden="true"></i>');
+  $('sub').innerHTML=[['want',c.want],['buy',c.buy],['readingS',c.reading],['done',c.done]].map(([k,v])=>`<span><b>${v}</b>${esc(t(k))}</span>`).join('<i aria-hidden="true"></i>');
 }
 function list(){
   const s=q.trim().toLowerCase();
@@ -285,13 +381,13 @@ function list(){
 }
 function spineHTML(b){
   const L=look(b);let m='';
-  if(b.status==='buy')m='買';
+  if(b.status==='buy')m=t('spineBuy');
   if(b.status==='done'&&b.rating)m='★'+b.rating;
-  return `<button class="spine" data-id="${esc(b.id)}" style="height:${L.h}px;width:${L.w}px;background:${L.bg};color:${L.fg}" aria-label="${esc(b.title)}${b.author?'，'+esc(b.author):''}"><span class="t">${esc(b.title)}</span><span style="display:flex;flex-direction:column;align-items:center;gap:4px;width:100%"><span class="m">${m}</span><span class="band"></span></span></button>`;
+  return `<button class="spine" data-id="${esc(b.id)}" style="height:${L.h}px;width:${L.w}px;background:${L.bg};color:${L.fg}" aria-label="${esc(b.title)}${b.author?', '+esc(b.author):''}"><span class="t">${esc(b.title)}</span><span style="display:flex;flex-direction:column;align-items:center;gap:4px;width:100%"><span class="m">${esc(m)}</span><span class="band"></span></span></button>`;
 }
 function faceHTML(b){
-  const m=b.status==='done'&&b.rating?'★'.repeat(b.rating):b.status==='buy'?'想買':'';
-  return `<button class="face" data-id="${esc(b.id)}" aria-label="${esc(b.title)}${b.author?'，'+esc(b.author):''}">${covHTML(b)}<span class="m">${m}</span></button>`;
+  const m=b.status==='done'&&b.rating?'★'.repeat(b.rating):b.status==='buy'?t('buy'):'';
+  return `<button class="face" data-id="${esc(b.id)}" aria-label="${esc(b.title)}${b.author?', '+esc(b.author):''}">${covHTML(b)}<span class="m">${esc(m)}</span></button>`;
 }
 function shelves(arr){
   const box=$('main');const W=Math.min(box.clientWidth,1000)-40-36-28;const fc=view==='cover';
@@ -301,8 +397,8 @@ function shelves(arr){
   return `<div class="case">${rows.map(r=>`<div class="shelf" style="gap:${fc?10:3}px">${r.map(fc?faceHTML:spineHTML).join('')}</div>`).join('')}</div>`;
 }
 function cardHTML(b){
-  const L=look(b);const p=b.pages?Math.min(100,Math.round((b.page||0)/b.pages*100)):0;
-  return `<button class="card" data-id="${esc(b.id)}">${covHTML(b)}<span style="flex:1;display:flex;flex-direction:column"><span class="ti">${esc(b.title)}</span><span class="au">${esc(b.author||'')}</span><span style="margin-top:auto">${b.pages?`<span class="bar"><i style="width:${p}%"></i></span><span class="pg"><span>第 ${b.page||0} / ${b.pages} 頁</span><span>${p}%</span></span>`:`<span class="pg"><span>${b.started?'由 '+fmt(b.started)+' 開始':'撳入去記低頁數'}</span></span>`}</span></span></button>`;
+  const p=b.pages?Math.min(100,Math.round((b.page||0)/b.pages*100)):0;
+  return `<button class="card" data-id="${esc(b.id)}">${covHTML(b)}<span style="flex:1;display:flex;flex-direction:column"><span class="ti">${esc(b.title)}</span><span class="au">${esc(b.author||'')}</span><span style="margin-top:auto">${b.pages?`<span class="bar"><i style="width:${p}%"></i></span><span class="pg"><span>${esc(t('pageOf',{a:b.page||0,b:b.pages}))}</span><span>${p}%</span></span>`:`<span class="pg"><span>${esc(b.started?t('since',{d:fmt(b.started)}):t('tapPages'))}</span></span>`}</span></span></button>`;
 }
 function render(){
   subline();
@@ -318,116 +414,165 @@ function render(){
     const rated=books.filter(b=>b.status==='done'&&b.rating);
     const avg=rated.length?(rated.reduce((s,b)=>s+b.rating,0)/rated.length).toFixed(1):'–';
     const pg=yr.reduce((s,b)=>s+(+b.pages||0),0);
-    h+=`<div class="stats"><div class="stat"><b>${yr.length}</b><span>今年讀完</span></div><div class="stat"><b>${pg.toLocaleString()}</b><span>今年頁數</span></div><div class="stat"><b>${avg}</b><span>平均評分</span></div></div>`;
+    h+=`<div class="stats"><div class="stat"><b>${yr.length}</b><span>${esc(t('yrDone'))}</span></div><div class="stat"><b>${pg.toLocaleString()}</b><span>${esc(t('yrPages'))}</span></div><div class="stat"><b>${avg}</b><span>${esc(t('avg'))}</span></div></div>`;
   }
   if(!arr.length){
-    const msg={want:['書架仲係空嘅','喺Threads睇到想讀嘅書，撳右下角「加書」放上嚟'],reading:['書桌上面冇書','喺待讀撳一本書，再撳「開始讀」'],done:['仲未有讀完嘅書','讀完一本記得畀星同寫兩句']}[tab];
-    h+=q?`<div class="empty"><b>搵唔到「${esc(q)}」</b>試吓第二個字</div>`:`<div class="empty"><b>${msg[0]}</b>${msg[1]}</div>`+(tab==='reading'?'':shelves([]));
+    const msg=t({want:'emptyWant',reading:'emptyReading',done:'emptyDone'}[tab]);
+    h+=q?`<div class="empty"><b>${esc(t('noHit',{q}))}</b>${esc(t('noHit2'))}</div>`:`<div class="empty"><b>${esc(msg[0])}</b>${esc(msg[1])}</div>`+(tab==='reading'?'':shelves([]));
   }else if(tab==='reading'){
     h+=`<div class="desk">${arr.map(cardHTML).join('')}</div>`;
   }else h+=shelves(arr);
-  if(!cloud)h+=`<p class="note">書單暫時只存喺呢部機。用「備份」可以複製出嚟。</p>`;
+  if(!cloud)h+=`<p class="note">${esc(t('local'))}</p>`;
   $('main').innerHTML=h;
 }
 
 function open(html){$('sheet').innerHTML=html;$('scrim').classList.add('on');setTimeout(()=>$('sheet').querySelector('input,textarea,button.lnk')?.focus(),60)}
 function close(){$('scrim').classList.remove('on');pendingDel=null}
-
-function addSheet(){
-  open(`<div class="grab"></div><div class="sh"><button class="lnk" data-a="close">取消</button><h2 id="shT">加書</h2><span style="width:44px"></span></div>
-  <form id="addF"><div class="fld"><label for="fT">書名</label><input id="fT" required autocomplete="off" placeholder="打書名，會幫你搵" role="combobox" aria-autocomplete="list" aria-controls="sug" aria-expanded="false"><div class="sug" id="sug" role="listbox" aria-label="建議書名" hidden></div><p class="hint" id="apiHint" hidden></p></div>
-  <div class="fld"><label for="fA">作者（可以唔填）</label><input id="fA" autocomplete="off"></div>
-  <button type="button" class="covbtn" id="fC"><span class="cov" style="background:#E2D8C6;color:#6B6152">封面</span><span>封面會自動搵<br><span style="font-weight:400;font-size:13px;color:#6B6152">都可以撳呢度用自己張相</span></span></button>
-  <div class="fld"><span class="lbl">放去</span><div class="row" id="fS"><button type="button" class="opt" data-s="want" aria-pressed="true">想讀</button><button type="button" class="opt" data-s="buy" aria-pressed="false">想買</button><button type="button" class="opt" data-s="reading" aria-pressed="false">而家讀緊</button></div></div>
-  <div class="fld"><label for="fP">總頁數（可以唔填）</label><input id="fP" type="number" inputmode="numeric" min="1"></div>
-  <div class="fld"><span class="lbl">喺邊度見到</span><div class="row" id="fSrc"><button type="button" class="opt" data-v="Threads" aria-pressed="true">Threads</button><button type="button" class="opt" data-v="朋友推介" aria-pressed="false">朋友推介</button><button type="button" class="opt" data-v="書店" aria-pressed="false">書店</button></div></div>
-  <button class="go" type="submit">加入書架</button></form>`);
-  const pick=(box)=>box.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;box.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',o===b))});
-  pick($('fS'));pick($('fSrc'));newCover='';newCoverUrl='';sugList=[];
-  const setPrev=(src,remote,txt)=>{$('fC').querySelector('.cov').outerHTML=`<img class="cov" src="${esc(src)}" alt=""${remote?' referrerpolicy="no-referrer"':''}>`;$('fC').lastElementChild.firstChild.textContent=txt};
-  const hideSug=()=>{$('sug').hidden=true;$('fT').setAttribute('aria-expanded','false')};
-  const showApiHint=()=>{const m=errMsg();$('apiHint').textContent=m;$('apiHint').hidden=!m};showApiHint();
-  $('fT').addEventListener('input',()=>{
-    newCoverUrl='';clearTimeout(sugTimer);if(sugAbort)sugAbort.abort();const v=$('fT').value.trim();
-    if([...v].length<2||apiDown){hideSug();return}
-    sugTimer=setTimeout(async()=>{
-      sugAbort=new AbortController();
-      try{sugList=(await searchBooks(v,sugAbort.signal)).slice(0,6)}catch(err){if(err.name!=='AbortError'){if(err.net)apiDown=true;showApiHint();hideSug()}return}
-      showApiHint();if(!gErr&&!lastErr)$('apiHint').hidden=true;
-      if(!sugList.length||$('fT').value.trim()!==v){hideSug();return}
-      $('sug').innerHTML=sugList.map((x,i)=>`<button type="button" class="sgi" role="option" data-i="${i}">${x.img?`<img src="${esc(x.img)}" alt="" referrerpolicy="no-referrer">`:'<span class="ph"></span>'}<span><b>${esc(x.title)}</b><span>${esc([x.author,x.year].filter(Boolean).join(' · '))}</span></span></button>`).join('');
-      $('sug').hidden=false;$('fT').setAttribute('aria-expanded','true');
-    },320);
-  });
-  $('sug').addEventListener('click',e=>{const it=e.target.closest('.sgi');if(!it)return;const x=sugList[+it.dataset.i];if(!x)return;
-    $('fT').value=x.title;if(x.author)$('fA').value=x.author;if(x.pages&&!$('fP').value)$('fP').value=x.pages;
-    if(x.img&&!newCover){newCoverUrl=x.img;setPrev(x.img,true,'封面已經搵到')}hideSug();$('fA').focus()});
-  $('fT').addEventListener('keydown',e=>{if(e.key==='Escape')hideSug()});
-  $('fC').addEventListener('click',()=>pickCover(d=>{newCover=d;setPrev(d,false,'用緊你自己張相')}));
-  $('addF').addEventListener('submit',e=>{
-    e.preventDefault();const t=$('fT').value.trim();if(!t)return;
-    const st=$('fS').querySelector('[aria-pressed=true]').dataset.s;
-    const b={id:'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:t,author:$('fA').value.trim(),status:st,pages:+$('fP').value||0,page:0,rating:0,review:'',source:$('fSrc').querySelector('[aria-pressed=true]').dataset.v,added:today()};
-    if(okCover(newCover))b.cover=newCover;else if(okUrl(newCoverUrl))b.coverUrl=newCoverUrl;newCover='';newCoverUrl='';
-    if(st==='reading')b.started=today();
-    put(b);close();tab=st==='buy'?'want':st;render();
-    if(!hasCov(b)&&!apiDown)autoCover(b);
-  });
+const hdr=(left,title,right)=>`<div class="grab"></div><div class="sh">${left||'<span style="width:44px"></span>'}<h2 id="shT">${esc(title)}</h2>${right||'<span style="width:44px"></span>'}</div>`;
+const optRow=(id,items,cur)=>`<div class="row" id="${id}">${items.map(([v,l])=>`<button type="button" class="opt" data-v="${v}" aria-pressed="${v===cur}">${esc(l)}</button>`).join('')}</div>`;
+const pickRow=box=>box.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;box.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',o===b));box.dispatchEvent(new Event('pick'))});
+const picked=id=>$(id).querySelector('[aria-pressed=true]').dataset.v;
+function coverButton(){return `<button type="button" class="covbtn" id="fC"><span class="cov" style="background:#E2D8C6;color:#6B6152">${esc(t('cover'))}</span><span><span id="fCt">${esc(t('covAuto'))}</span><br><span style="font-weight:400;font-size:13px;color:#6B6152">${esc(t('covAuto2'))}</span></span></button>`}
+function setPrev(src,remote,txt){$('fC').querySelector('.cov').outerHTML=`<img class="cov" src="${esc(src)}" alt=""${remote?' referrerpolicy="no-referrer"':''}>`;$('fCt').textContent=txt}
+const titleField=ph=>`<div class="fld"><label for="fT">${esc(t('fTitle'))}</label><input id="fT" required autocomplete="off" placeholder="${esc(ph)}" role="combobox" aria-autocomplete="list" aria-controls="sug" aria-expanded="false"><div class="sug" id="sug" role="listbox" hidden></div><p class="hint" id="apiHint" hidden></p><div id="dupBox"></div></div>`;
+function dupCheck(exceptId){
+  const d=dupOf($('fT').value,$('fA').value,exceptId);const go=$('sheet').querySelector('.go');
+  if(d){$('dupBox').innerHTML=`<div class="dup"><span>${esc(t('dup',{s:t('sn_'+d.status)}))}</span><button type="button" id="dupGo">${esc(t('dupOpen'))}</button></div>`;$('dupGo').onclick=()=>{tab=d.status==='buy'?'want':d.status;render();bookSheet(d.id)};go.disabled=true}
+  else{$('dupBox').innerHTML='';go.disabled=false}
+  return d;
 }
 
+function addSheet(){
+  const def=tab==='reading'?'reading':tab==='done'?'done':(filt==='buy'?'buy':'want');
+  let cov='',covUrl='';
+  open(`${hdr(`<button class="lnk" data-a="close">${esc(t('cancel'))}</button>`,t('addT'))}
+  <form id="addF">${titleField(t('fTitlePh'))}
+  <div class="fld"><label for="fA">${esc(t('fAuthor'))}</label><input id="fA" autocomplete="off"></div>
+  ${coverButton()}
+  <div class="fld"><span class="lbl">${esc(t('putTo'))}</span>${optRow('fS',[['want',t('stWant')],['buy',t('stBuy')],['reading',t('stReading')],['done',t('stDone')]],def)}</div>
+  <div class="fld"><label for="fP">${esc(t('fPages'))}</label><input id="fP" type="number" inputmode="numeric" min="1"></div>
+  <div class="fld"><span class="lbl">${esc(t('fSrc'))}</span>${optRow('fSrc',[['Threads','Threads'],['friend',t('srcFriend')],['shop',t('srcShop')]],'Threads')}</div>
+  <button class="go" type="submit">${esc(t(def==='done'?'addGoDone':'addGo'))}</button></form>`);
+  pickRow($('fS'));pickRow($('fSrc'));
+  $('fS').addEventListener('pick',()=>{$('sheet').querySelector('.go').textContent=t(picked('fS')==='done'?'addGoDone':'addGo')});
+  suggest($('fT'),$('sug'),$('apiHint'),x=>{
+    if(x.author)$('fA').value=x.author;if(x.pages&&!$('fP').value)$('fP').value=x.pages;
+    if(x.img&&!cov){covUrl=x.img;setPrev(x.img,true,t('covFound'))}dupCheck();$('fA').focus();
+  },()=>{covUrl='';dupCheck()});
+  $('fA').addEventListener('input',()=>dupCheck());
+  $('fC').addEventListener('click',()=>pickCover(d=>{cov=d;setPrev(d,false,t('covOwn'))}));
+  $('addF').addEventListener('submit',e=>{
+    e.preventDefault();const title=$('fT').value.trim();if(!title||dupCheck())return;
+    const st=picked('fS'),pages=+$('fP').value||0;
+    const b={id:'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),title,author:$('fA').value.trim(),status:st,pages,page:0,rating:0,review:'',source:picked('fSrc'),added:today()};
+    if(okCover(cov))b.cover=cov;else if(okUrl(covUrl))b.coverUrl=covUrl;
+    if(st==='reading'||st==='done')b.started=today();
+    if(st==='done'){b.finished=today();b.page=pages}
+    put(b);tab=st==='buy'?'want':st;render();
+    if(!hasCov(b)&&!apiDown)autoCover(b);
+    if(st==='done')bookSheet(b.id);else close();
+  });
+}
+const srcName=s=>s==='friend'||s==='朋友推介'?t('srcFriend'):s==='shop'||s==='書店'?t('srcShop'):s;
+
 function bookSheet(id){
-  const b=books.find(x=>x.id===id);if(!b)return;const L=look(b);
-  const st={want:'想讀',buy:'想買',reading:'閱讀中',done:'完讀'}[b.status];
+  const b=books.find(x=>x.id===id);if(!b)return;
   let body='';
   if(b.status==='want'||b.status==='buy'){
-    body=`<div class="fld"><span class="lbl">清單</span><div class="row"><button class="opt" data-a="to" data-s="want" aria-pressed="${b.status==='want'}">想讀</button><button class="opt" data-a="to" data-s="buy" aria-pressed="${b.status==='buy'}">想買</button></div></div>
-    <button class="go" data-a="start">開始讀</button>`;
+    body=`<div class="fld"><span class="lbl">${esc(t('list'))}</span><div class="row"><button class="opt" data-a="to" data-s="want" aria-pressed="${b.status==='want'}">${esc(t('stWant'))}</button><button class="opt" data-a="to" data-s="buy" aria-pressed="${b.status==='buy'}">${esc(t('stBuy'))}</button></div></div>
+    <button class="go" data-a="start">${esc(t('start'))}</button>`;
   }else if(b.status==='reading'){
-    body=`<div class="row" style="margin-top:6px"><div class="fld" style="flex:1"><label for="pNow">讀到第幾頁</label><input id="pNow" type="number" inputmode="numeric" min="0" value="${+b.page||0}"></div><div class="fld" style="flex:1"><label for="pAll">總頁數</label><input id="pAll" type="number" inputmode="numeric" min="1" value="${+b.pages||''}"></div></div>
-    <button class="go" data-a="savep">更新頁數</button><button class="alt" data-a="finish">讀完啦</button>`;
+    body=`<div class="row" style="margin-top:6px"><div class="fld" style="flex:1"><label for="pNow">${esc(t('pNow'))}</label><input id="pNow" type="number" inputmode="numeric" min="0" value="${+b.page||0}"></div><div class="fld" style="flex:1"><label for="pAll">${esc(t('pAll'))}</label><input id="pAll" type="number" inputmode="numeric" min="1" value="${+b.pages||''}"></div></div>
+    <button class="go" data-a="savep">${esc(t('saveP'))}</button><button class="alt" data-a="finish">${esc(t('finish'))}</button>`;
   }else{
-    body=`<div class="fld"><span class="lbl">評分</span><div class="stars" id="stars">${[1,2,3,4,5].map(n=>`<button data-a="rate" data-n="${n}" aria-label="${n} 粒星" aria-pressed="${n<=b.rating}">${star(n<=b.rating,34)}</button>`).join('')}</div></div>
-    <div class="fld"><label for="rev">短評</label><textarea id="rev" placeholder="讀完有咩感覺？">${esc(b.review||'')}</textarea></div>
-    <button class="go" data-a="saver">儲存</button><button class="alt" data-a="reread">再讀多次</button>`;
+    body=`<div class="fld"><span class="lbl">${esc(t('rating'))}</span><div class="stars" id="stars">${[1,2,3,4,5].map(n=>`<button data-a="rate" data-n="${n}" aria-label="${esc(t('stars',{n}))}" aria-pressed="${n<=b.rating}">${star(n<=b.rating,34)}</button>`).join('')}</div></div>
+    <div class="fld"><label for="rev">${esc(t('review'))}</label><textarea id="rev" placeholder="${esc(t('reviewPh'))}">${esc(b.review||'')}</textarea></div>
+    <button class="go" data-a="saver">${esc(t('save'))}</button><button class="alt" data-a="reread">${esc(t('reread'))}</button>`;
   }
-  open(`<div class="grab"></div><div class="sh"><span style="width:44px"></span><h2 id="shT">${st}</h2><button class="lnk" data-a="close">完成</button></div>
-  <div class="big"><button data-a="cover" aria-label="${hasCov(b)?'換封面':'加封面'}" style="border:0;padding:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;flex:none">${covHTML(b)}<span style="font-size:13px;font-weight:700;color:#7A2E2E">${hasCov(b)?'換封面':'加封面'}</span></button><div><div class="ti">${esc(b.title)}</div><div class="au" style="color:#6B6152">${esc(b.author||'')}</div>
-  <div class="meta">${[b.source?'來自 '+esc(b.source):'',b.added?fmt(b.added)+' 加入':'',b.started?fmt(b.started)+' 開始':'',b.finished?fmt(b.finished)+' 讀完':''].filter(Boolean).join(' · ')}</div></div></div>
-  ${hasCov(b)?'':`<button class="alt" data-a="autocov">自動搵封面</button><p class="hint" id="acMsg"></p>`}${body}<button class="del" data-a="del">由書架移除</button>`);
+  const cv=hasCov(b)?t('changeCov'):t('addCov');
+  open(`${hdr(`<button class="lnk" data-a="edit">${esc(t('edit'))}</button>`,t('sn_'+b.status),`<button class="lnk" data-a="close">${esc(t('fin'))}</button>`)}
+  <div class="big"><button data-a="cover" aria-label="${esc(cv)}" style="border:0;padding:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;flex:none">${covHTML(b)}<span style="font-size:13px;font-weight:700;color:#7A2E2E">${esc(cv)}</span></button><div><div class="ti">${esc(b.title)}</div><div class="au" style="color:#6B6152">${esc(b.author||'')}</div>
+  <div class="meta">${[b.source?t('mFrom',{s:srcName(b.source)}):'',b.added?t('mAdded',{d:fmt(b.added)}):'',b.started?t('mStarted',{d:fmt(b.started)}):'',b.finished?t('mFinished',{d:fmt(b.finished)}):''].filter(Boolean).map(esc).join(' · ')}</div></div></div>
+  ${hasCov(b)?'':`<button class="alt" data-a="autocov">${esc(t('autoCov'))}</button><p class="hint" id="acMsg"></p>`}${body}<button class="del" data-a="del">${esc(t('del'))}</button>`);
   $('sheet').dataset.id=id;
 }
 
+function editSheet(id){
+  const b=books.find(x=>x.id===id);if(!b)return;
+  let cov='',covUrl='',picked2=false;
+  open(`${hdr(`<button class="lnk" data-a="back">${esc(t('cancel'))}</button>`,t('editT'))}
+  <form id="edF">${titleField(t('fTitlePh'))}<p class="hint">${esc(t('editHint'))}</p>
+  <div class="fld"><label for="fA">${esc(t('fAuthor'))}</label><input id="fA" autocomplete="off"></div>
+  ${coverButton()}
+  <div class="fld"><label for="fP">${esc(t('fPages'))}</label><input id="fP" type="number" inputmode="numeric" min="1"></div>
+  <button class="go" type="submit">${esc(t('editSave'))}</button></form>`);
+  $('fT').value=b.title;$('fA').value=b.author||'';$('fP').value=b.pages||'';
+  if(hasCov(b))setPrev(okCover(b.cover)?b.cover:b.coverUrl,!okCover(b.cover),okCover(b.cover)?t('covOwn'):t('covFound'));
+  suggest($('fT'),$('sug'),$('apiHint'),x=>{
+    $('fA').value=x.author||'';if(x.pages)$('fP').value=x.pages;picked2=true;
+    if(x.img){covUrl=x.img;cov='';setPrev(x.img,true,t('covFound'))}dupCheck(id);$('fA').focus();
+  },()=>dupCheck(id));
+  $('fA').addEventListener('input',()=>dupCheck(id));
+  $('fC').addEventListener('click',()=>pickCover(d=>{cov=d;covUrl='';setPrev(d,false,t('covOwn'))}));
+  $('edF').addEventListener('submit',e=>{
+    e.preventDefault();const title=$('fT').value.trim();if(!title||dupCheck(id))return;
+    const c={...b,title,author:$('fA').value.trim(),pages:+$('fP').value||0};
+    if(c.page&&c.pages&&c.page>c.pages)c.page=c.pages;
+    const changed=norm(c.title)!==norm(b.title)||norm(c.author)!==norm(b.author);
+    if(cov){c.cover=cov;delete c.coverUrl}
+    else if(covUrl){c.coverUrl=covUrl;delete c.cover}
+    else if(changed&&!picked2&&b.coverUrl&&!b.cover)delete c.coverUrl;
+    put(c);if(!hasCov(c)&&!apiDown)autoCover(c);bookSheet(id);
+  });
+}
+
 $('sheet').addEventListener('click',e=>{
-  const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a;
+  const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a;
   if(a==='close')return close();
-  const id=$('sheet').dataset.id;const b={...books.find(x=>x.id===id)};if(!b.id)return;
+  const id=$('sheet').dataset.id;
+  if(a==='back')return bookSheet(id);
+  const b={...books.find(x=>x.id===id)};if(!b.id)return;
+  if(a==='edit')return editSheet(id);
   if(a==='cover'){pickCover(d=>{const c={...books.find(x=>x.id===id)};c.cover=d;delete c.coverUrl;put(c);bookSheet(id)});return}
-  if(a==='autocov'){t.disabled=true;t.textContent='搵緊…';autoCover(b).then(r=>{if(r==='ok')bookSheet(id);else{t.disabled=false;t.textContent='自動搵封面';$('acMsg').textContent=r==='err'?errMsg():'書庫搵唔到呢本書嘅封面，可以撳封面用自己張相。'}});return}
-  if(a==='to'){b.status=t.dataset.s;put(b);bookSheet(id)}
+  if(a==='autocov'){el.disabled=true;el.textContent=t('searching');autoCover(b).then(r=>{if(r==='ok')bookSheet(id);else{el.disabled=false;el.textContent=t('autoCov');$('acMsg').textContent=r==='err'?errMsg():t('noCov')}});return}
+  if(a==='to'){b.status=el.dataset.s;put(b);bookSheet(id)}
   if(a==='start'){b.status='reading';b.started=today();put(b);close();tab='reading';render()}
   if(a==='savep'){b.page=Math.max(0,+$('pNow').value||0);b.pages=+$('pAll').value||0;if(b.pages&&b.page>b.pages)b.page=b.pages;put(b);close()}
   if(a==='finish'){b.status='done';b.finished=today();if(b.pages)b.page=b.pages;put(b);tab='done';render();bookSheet(id)}
-  if(a==='rate'){const n=+t.dataset.n;$('stars').querySelectorAll('button').forEach(s=>{const on=+s.dataset.n<=n;s.setAttribute('aria-pressed',on);s.innerHTML=star(on,34)});$('stars').dataset.n=n}
+  if(a==='rate'){const n=+el.dataset.n;$('stars').querySelectorAll('button').forEach(s=>{const on=+s.dataset.n<=n;s.setAttribute('aria-pressed',on);s.innerHTML=star(on,34)});$('stars').dataset.n=n}
   if(a==='saver'){const n=+($('stars').dataset.n||b.rating||0);b.rating=n;b.review=$('rev').value.trim();put(b);close()}
   if(a==='reread'){b.status='reading';b.started=today();b.page=0;put(b);close();tab='reading';render()}
-  if(a==='del'){if(pendingDel===id){remove(id);close()}else{pendingDel=id;t.textContent='再撳一次確認移除'}}
+  if(a==='del'){if(pendingDel===id){remove(id);close()}else{pendingDel=id;el.textContent=t('delC')}}
 });
 
-function backupSheet(){
-  open(`<div class="grab"></div><div class="sh"><span style="width:44px"></span><h2 id="shT">備份同設定</h2><button class="lnk" data-b="close">完成</button></div>
-  <p class="hint">${cloud?'你嘅書單已經同你嘅 Claude 帳戶同步。':'書單暫時只存喺呢部機。'}想另外留一份，可以複製以下內容貼去備忘錄；換機時貼返入嚟就得。</p>
-  <div class="fld"><label for="bk">書單資料</label><textarea id="bk" style="min-height:140px;font-size:13px">${esc(JSON.stringify(books))}</textarea></div>
-  <button class="go" data-b="copy">複製</button><button class="alt" data-b="imp">用上面嘅內容匯入</button><p class="hint" id="bkMsg"></p>
-  <div class="fld" style="margin-top:26px;border-top:1px solid rgba(168,128,47,.4);padding-top:14px"><label for="gk">Google Books API key（可以唔填）</label><input id="gk" autocomplete="off" spellcheck="false" placeholder="${GB_KEY?'已經有預設 key，唔使填':'AIza…'}" value="${esc(myKey())}"></div>
-  <p class="hint">${GB_KEY?'呢個網站已經內置咗 key，一般唔使填。':'有 key 就唔會同其他人爭免費額度，搵書同封面會穩定好多。'}填咗嘅 key 只會存喺呢部機，會優先使用。</p>
-  <button class="alt" data-b="key">儲存 key</button><p class="hint" id="gkMsg"></p>`);
+/* ---- 設定 ---- */
+function settingsSheet(){
+  open(`${hdr('',t('setT'),`<button class="lnk" data-b="close">${esc(t('fin'))}</button>`)}
+  <div class="sec"><h3>${esc(t('lang'))}</h3>${optRow('lgRow',Object.keys(I18N).map(k=>[k,I18N[k]._name]),lang)}</div>
+  <div class="sec"><h3>${esc(t('theme'))}</h3><div class="setrow"><span>${esc(t('themeCur'))}</span><span class="soon">${esc(t('soon'))}</span></div></div>
+  <div class="sec"><h3>${esc(t('music'))}</h3><div class="setrow"><span class="v">${esc(t('musicOff'))}</span><span class="soon">${esc(t('soon'))}</span></div></div>
+  <div class="sec"><h3>${esc(t('data'))}</h3>${cloud?`<p class="hint" style="margin-top:0">${esc(t('cloudOn'))}</p>`:''}
+  <button class="alt" data-b="copy" style="margin-top:0">${esc(t('exp'))}</button><p class="hint">${esc(t('expHint'))}</p>
+  <button class="alt" data-b="impOpen">${esc(t('imp'))}</button>
+  <div id="impBox" hidden><div class="fld"><textarea id="bk" aria-label="${esc(t('imp'))}" placeholder="${esc(t('impPh'))}" style="min-height:90px;font-size:13px"></textarea></div><button class="alt" data-b="imp">${esc(t('impGo'))}</button></div>
+  <p class="hint" id="bkMsg" role="status"></p></div>
+  <details class="adv"><summary>${esc(t('adv'))}</summary>
+  <div class="fld" style="margin-top:4px"><label for="gk">${esc(t('keyL'))}</label><input id="gk" autocomplete="off" spellcheck="false" placeholder="AIza…" value="${esc(myKey())}"></div>
+  <p class="hint">${esc(GB_KEY?t('keyBuilt'):t('keyNone'))}${esc(t('keyLocal'))}</p>
+  <button class="alt" data-b="key">${esc(t('keySave'))}</button><p class="hint" id="gkMsg" role="status"></p></details>`);
+  pickRow($('lgRow'));
+  $('lgRow').addEventListener('pick',()=>{lang=picked('lgRow');try{localStorage.setItem('mylib-lang',lang)}catch(e){}applyLang();render();settingsSheet()});
 }
+const cleanBook=x=>({id:String(x.id),title:String(x.title),author:String(x.author||''),status:x.status,pages:+x.pages||0,page:+x.page||0,rating:Math.min(5,Math.max(0,+x.rating||0)),review:String(x.review||''),source:String(x.source||''),added:String(x.added||''),started:String(x.started||''),finished:String(x.finished||''),...(okCover(x.cover)?{cover:x.cover}:{}),...(okUrl(x.coverUrl)?{coverUrl:x.coverUrl}:{})});
 document.addEventListener('click',async e=>{
-  const t=e.target.closest('[data-b]');if(!t)return;const a=t.dataset.b;
+  const el=e.target.closest('[data-b]');if(!el)return;const a=el.dataset.b;
   if(a==='close')return close();
-  if(a==='key'){const v=$('gk').value.trim();try{if(v)localStorage.setItem('mylib-gbkey',v);else localStorage.removeItem('mylib-gbkey')}catch(err){}lastErr='';$('gkMsg').textContent=v?'儲存咗':'已經清除 key';return}
-  if(a==='copy'){try{await navigator.clipboard.writeText($('bk').value);$('bkMsg').textContent='複製咗'}catch(err){$('bk').select();$('bkMsg').textContent='撳住文字揀「全選」再複製'}}
-  if(a==='imp'){try{const arr=JSON.parse($('bk').value);if(!Array.isArray(arr))throw 0;let n=0;for(const x of arr){if(x&&x.id&&x.title&&['want','buy','reading','done'].includes(x.status)&&!books.some(b=>b.id===x.id)){await put({id:String(x.id),title:String(x.title),author:String(x.author||''),status:x.status,pages:+x.pages||0,page:+x.page||0,rating:Math.min(5,+x.rating||0),review:String(x.review||''),source:String(x.source||''),added:String(x.added||''),started:String(x.started||''),finished:String(x.finished||''),...(okCover(x.cover)?{cover:x.cover}:{}),...(okUrl(x.coverUrl)?{coverUrl:x.coverUrl}:{})});n++}}$('bkMsg').textContent=`匯入咗 ${n} 本新書`}catch(err){$('bkMsg').textContent='內容格式唔啱，匯入唔到'}}
+  if(a==='key'){const v=$('gk').value.trim();try{if(v)localStorage.setItem('mylib-gbkey',v);else localStorage.removeItem('mylib-gbkey')}catch(err){}lastErr='';gErr='';$('gkMsg').textContent=v?t('keySaved'):t('keyCleared');return}
+  if(a==='copy'){try{await navigator.clipboard.writeText(JSON.stringify(books));$('bkMsg').textContent=t('copied')}catch(err){$('bkMsg').textContent=t('copyFail')}}
+  if(a==='impOpen'){$('impBox').hidden=false;$('bk').focus()}
+  if(a==='imp'){try{const arr=JSON.parse($('bk').value);if(!Array.isArray(arr))throw 0;let n=0;
+    for(const x of arr){if(x&&x.id&&x.title&&['want','buy','reading','done'].includes(x.status)&&!books.some(b=>b.id===x.id)&&!dupOf(x.title,x.author)){await put(cleanBook(x));n++}}
+    $('bk').value='';$('impBox').hidden=true;$('bkMsg').textContent=t('impN',{n})}catch(err){$('bkMsg').textContent=t('impBad')}}
 });
 
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;location.hash=tab;render()});
@@ -436,13 +581,14 @@ $('vt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
 $('q').addEventListener('input',e=>{q=e.target.value;render()});
 $('main').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)bookSheet(b.dataset.id)});
 $('addBtn').addEventListener('click',addSheet);
-$('backupBtn').addEventListener('click',backupSheet);
+$('setBtn').addEventListener('click',settingsSheet);
 $('scrim').addEventListener('click',e=>{if(e.target===$('scrim'))close()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('scrim').classList.contains('on'))close()});
 const ro=new ResizeObserver(()=>{if(ready&&tab!=='reading')render()});ro.observe($('main'));
 const h0=location.hash.slice(1);if(['want','reading','done'].includes(h0))tab=h0;
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['want','reading','done'].includes(h)){tab=h;render()}});
 
+applyLang();
 books=loadLocal();
 const fallback=setTimeout(()=>{if(!ready){ready=true;render()}},10000);
 render();
