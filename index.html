@@ -125,7 +125,7 @@ main{max-width:1000px;margin:0 auto;padding:22px 20px 130px}
 .face .cov{width:84px;height:124px;font-size:14px;box-shadow:0 0 0 2px #B08A3C,0 8px 14px rgba(0,0,0,.6)}
 .face .m{font-size:13px;font-weight:700;color:var(--gold);min-height:18px}
 img.cov{object-fit:cover;writing-mode:horizontal-tb;padding:0;background:#ccc}
-.covbtn{display:flex;align-items:center;gap:12px;margin-top:14px;border:1px dashed #B99A5C;border-radius:14px;padding:10px;background:#FBF3E0;width:100%;color:var(--pink);font-size:15px;font-weight:600;text-align:start}
+.covbtn{display:flex;align-items:center;gap:12px;margin-top:14px;border:1px solid #DCC9A0;border-radius:14px;padding:10px;background:#FBF3E0;width:100%;color:var(--pink);font-size:15px;font-weight:600;text-align:start}
 .covbtn .cov{width:48px;height:72px;font-size:12px}
 .empty{text-align:center;padding:30px 10px 10px;color:var(--mute)}
 .empty b{display:block;font:700 24px/1.3 var(--serif);color:var(--gold);margin-bottom:6px;letter-spacing:2px}
@@ -203,13 +203,13 @@ yue:{_name:'廣東話',_html:'zh-Hant-HK',title:'我的書房',tWant:'待讀',tR
 yrDone:'今年讀完',yrPages:'今年頁數',avg:'平均評分',
 emptyWant:['書架仲係空嘅','喺Threads睇到想讀嘅書，撳右下角「加書」放上嚟'],emptyReading:['書桌上面冇書','喺待讀撳一本書，再撳「開始讀」，或者直接加一本讀緊嘅書'],emptyDone:['仲未有讀完嘅書','讀完一本記得畀星同寫兩句'],
 noHit:'搵唔到「{q}」',noHit2:'試吓第二個字',local:'書單只存喺呢部機。',pageOf:'第 {a} / {b} 頁',since:'由 {d} 開始',tapPages:'撳入去記低頁數',
-addT:'加書',cancel:'取消',fin:'完成',fTitle:'書名',fTitlePh:'打書名，會幫你搵',fAuthor:'作者（可以唔填）',covAuto:'封面會自動搵',covAuto2:'都可以撳呢度用自己張相',covFound:'封面已經搵到',covOwn:'用緊你自己張相',
+addT:'加書',cancel:'取消',fin:'完成',fTitle:'書名',fTitlePh:'打書名，會幫你搵',fAuthor:'作者（可以唔填）',covAuto:'封面會自動搵',covAuto2:'揀上面嘅建議就會即刻出現',covFound:'封面已經搵到',covOwn:'用緊你自己張相',
 putTo:'放去',stWant:'想讀',stBuy:'想買',stReading:'讀緊',stDone:'讀完咗',fPages:'總頁數（可以唔填）',fSrc:'喺邊度見到',srcFriend:'朋友推介',srcShop:'書店',addGo:'加入書架',addGoDone:'加入並評分',
 dup:'呢本書已經喺你嘅「{s}」',dupOpen:'睇吓',sn_want:'想讀',sn_buy:'想買',sn_reading:'閱讀中',sn_done:'完讀',
 list:'清單',start:'開始讀',pNow:'讀到第幾頁',pAll:'總頁數',saveP:'更新頁數',finish:'讀完啦',rating:'評分',stars:'{n} 粒星',review:'短評',reviewPh:'讀完有咩感覺？',save:'儲存',reread:'再讀多次',del:'由書架移除',delC:'再撳一次確認移除',
-changeCov:'換封面',addCov:'加封面',autoCov:'自動搵封面',searching:'搵緊…',noCov:'書庫搵唔到呢本書嘅封面，可以撳封面用自己張相。',
+changeCov:'換封面',addCov:'加封面',autoCov:'自動搵封面',searching:'搵緊…',noCov:'書庫搵唔到呢本書嘅封面。可以撳「修改」，試吓用另一個書名或者加埋作者再搵。',full:'儲存空間滿咗，最新改動未存到。',
 mFrom:'來自 {s}',mAdded:'{d} 加入',mStarted:'{d} 開始',mFinished:'{d} 讀完',
-edit:'修改',editT:'修改資料',editSave:'儲存修改',editHint:'揀錯咗書？重新打書名揀過，封面會跟住換。',
+edit:'修改',editT:'修改資料',editSave:'儲存修改',editHint:'揀錯咗書？重新打書名揀過，封面會跟住換。改咗書名而冇揀建議，會自動再搵封面。',
 errNet:'連唔到書庫。Claude 連結版本用唔到自動搵書，要用 GitHub Pages 版。',errKey:'{m}（已經用緊 API key）。新 key 有時要等幾分鐘先生效。',errNoKey:'{m}。可以喺設定加一個 Google Books API key。',gSt:'Google Books 回應錯誤（{s}）',gNet:'連唔到 Google Books',libSt:'書庫回應錯誤（{s}）',libNet:'連唔到書庫',
 syncFail:'未能同步，已存喺呢部機',badImg:'讀唔到呢張相',
 setT:'設定',lang:'語言',theme:'外觀主題',themeCur:'夜之圖書館',soon:'即將推出',music:'背景音樂',musicOff:'未有',data:'資料',cloudOn:'書單已經同你嘅 Claude 帳戶同步。',exp:'複製備份',expHint:'會將成個書單複製去剪貼簿，可以貼去備忘錄留底。換機時用「匯入備份」貼返入嚟。',imp:'匯入備份',impPh:'喺度貼上備份',impGo:'匯入',copied:'複製咗',copyFail:'複製唔到，請再試',impN:'匯入咗 {n} 本新書',impBad:'內容格式唔啱，匯入唔到',adv:'進階',keyL:'Google Books API key（可以唔填）',keyBuilt:'呢個網站已經內置咗 key，一般唔使填。',keyNone:'有 key 搵書同封面會穩定好多。',keyLocal:'填咗嘅 key 只會存喺呢部機。',keySave:'儲存 key',keySaved:'儲存咗',keyCleared:'已經清除 key'},
@@ -217,13 +217,13 @@ zh:{_name:'書面語',_html:'zh-Hant',title:'我的書房',tWant:'待讀',tReadi
 yrDone:'今年讀完',yrPages:'今年頁數',avg:'平均評分',
 emptyWant:['書架還是空的','在 Threads 看到想讀的書，按右下角「新增書籍」放上來'],emptyReading:['書桌上沒有書','在待讀點一本書，再按「開始閱讀」，或直接新增一本正在讀的書'],emptyDone:['還沒有讀完的書','讀完一本記得評分和寫幾句'],
 noHit:'找不到「{q}」',noHit2:'試試其他字詞',local:'書單只儲存在這部裝置。',pageOf:'第 {a} / {b} 頁',since:'於 {d} 開始',tapPages:'點進去記錄頁數',
-addT:'新增書籍',cancel:'取消',fin:'完成',fTitle:'書名',fTitlePh:'輸入書名，會自動搜尋',fAuthor:'作者（選填）',covAuto:'封面會自動搜尋',covAuto2:'也可以點這裡使用自己的照片',covFound:'已找到封面',covOwn:'正在使用你的照片',
+addT:'新增書籍',cancel:'取消',fin:'完成',fTitle:'書名',fTitlePh:'輸入書名，會自動搜尋',fAuthor:'作者（選填）',covAuto:'封面會自動搜尋',covAuto2:'選擇上方的建議即可顯示',covFound:'已找到封面',covOwn:'正在使用你的照片',
 putTo:'加入',stWant:'想讀',stBuy:'想買',stReading:'正在閱讀',stDone:'已讀完',fPages:'總頁數（選填）',fSrc:'在哪裡看到',srcFriend:'朋友推薦',srcShop:'書店',addGo:'加入書架',addGoDone:'加入並評分',
 dup:'這本書已經在你的「{s}」',dupOpen:'查看',sn_want:'想讀',sn_buy:'想買',sn_reading:'閱讀中',sn_done:'已讀完',
 list:'清單',start:'開始閱讀',pNow:'目前頁數',pAll:'總頁數',saveP:'更新頁數',finish:'標記為讀完',rating:'評分',stars:'{n} 星',review:'短評',reviewPh:'讀完有甚麼感受？',save:'儲存',reread:'重讀',del:'從書架移除',delC:'再按一次確認移除',
-changeCov:'更換封面',addCov:'加入封面',autoCov:'自動搜尋封面',searching:'搜尋中…',noCov:'書庫找不到這本書的封面，可以點封面使用自己的照片。',
+changeCov:'更換封面',addCov:'加入封面',autoCov:'自動搜尋封面',searching:'搜尋中…',noCov:'書庫找不到這本書的封面。可以按「編輯」，試試其他書名或加上作者再搜尋。',full:'儲存空間已滿，最新更改未能儲存。',
 mFrom:'來自 {s}',mAdded:'{d} 加入',mStarted:'{d} 開始',mFinished:'{d} 讀完',
-edit:'編輯',editT:'編輯資料',editSave:'儲存',editHint:'選錯了書？重新輸入書名再選，封面會一併更換。',
+edit:'編輯',editT:'編輯資料',editSave:'儲存',editHint:'選錯了書？重新輸入書名再選，封面會一併更換。更改書名而未選建議時，會自動重新搜尋封面。',
 errNet:'無法連線書庫。Claude 連結版本不支援自動搜尋，請使用 GitHub Pages 版本。',errKey:'{m}（已使用 API key）。新 key 可能需要幾分鐘才生效。',errNoKey:'{m}。可在設定加入 Google Books API key。',gSt:'Google Books 回應錯誤（{s}）',gNet:'無法連線 Google Books',libSt:'書庫回應錯誤（{s}）',libNet:'無法連線書庫',
 syncFail:'未能同步，已儲存在本機',badImg:'無法讀取這張照片',
 setT:'設定',lang:'語言',theme:'外觀主題',themeCur:'夜之圖書館',soon:'即將推出',music:'背景音樂',musicOff:'尚未提供',data:'資料',cloudOn:'書單已與你的 Claude 帳戶同步。',exp:'複製備份',expHint:'會把整份書單複製到剪貼簿，可貼到備忘錄保存。換裝置時用「匯入備份」貼回來。',imp:'匯入備份',impPh:'在此貼上備份',impGo:'匯入',copied:'已複製',copyFail:'無法複製，請再試',impN:'已匯入 {n} 本新書',impBad:'格式不正確，無法匯入',adv:'進階',keyL:'Google Books API key（選填）',keyBuilt:'本網站已內置 key，一般無需填寫。',keyNone:'有 key 會令搜尋和封面更穩定。',keyLocal:'填寫的 key 只會儲存在這部裝置。',keySave:'儲存 key',keySaved:'已儲存',keyCleared:'已清除 key'},
@@ -231,13 +231,13 @@ en:{_name:'English',_html:'en',title:'My Library',tWant:'To Read',tReading:'Read
 yrDone:'Read this year',yrPages:'Pages this year',avg:'Avg rating',
 emptyWant:['Your shelves are empty','Saw a book you like? Tap "Add book" to shelve it'],emptyReading:['Nothing on the desk','Open a book in To Read and tap "Start reading", or add one you are reading'],emptyDone:['No finished books yet','When you finish one, rate it and jot a few words'],
 noHit:'No match for "{q}"',noHit2:'Try another word',local:'Your list is saved on this device only.',pageOf:'Page {a} of {b}',since:'Started {d}',tapPages:'Tap to log your page',
-addT:'Add a book',cancel:'Cancel',fin:'Done',fTitle:'Title',fTitlePh:'Type a title to search',fAuthor:'Author (optional)',covAuto:'Cover is found automatically',covAuto2:'Or tap to use your own photo',covFound:'Cover found',covOwn:'Using your photo',
+addT:'Add a book',cancel:'Cancel',fin:'Done',fTitle:'Title',fTitlePh:'Type a title to search',fAuthor:'Author (optional)',covAuto:'Cover is found automatically',covAuto2:'Pick a suggestion above to see it',covFound:'Cover found',covOwn:'Using your photo',
 putTo:'Add to',stWant:'Want',stBuy:'To buy',stReading:'Reading',stDone:'Finished',fPages:'Total pages (optional)',fSrc:'Where you found it',srcFriend:'Friend',srcShop:'Bookshop',addGo:'Add to shelf',addGoDone:'Add and rate',
 dup:'Already on your "{s}" list',dupOpen:'Open',sn_want:'Want to read',sn_buy:'To buy',sn_reading:'Reading',sn_done:'Finished',
 list:'List',start:'Start reading',pNow:'Current page',pAll:'Total pages',saveP:'Update page',finish:'Mark as finished',rating:'Rating',stars:'{n} stars',review:'Short review',reviewPh:'How did it feel?',save:'Save',reread:'Read again',del:'Remove from shelf',delC:'Tap again to remove',
-changeCov:'Change cover',addCov:'Add cover',autoCov:'Find cover',searching:'Searching…',noCov:'No cover found. Tap the cover to use your own photo.',
+changeCov:'Change cover',addCov:'Add cover',autoCov:'Find cover',searching:'Searching…',noCov:'No cover found. Tap "Edit" and try another title or add the author.',full:'Storage is full; your latest change was not saved.',
 mFrom:'From {s}',mAdded:'Added {d}',mStarted:'Started {d}',mFinished:'Finished {d}',
-edit:'Edit',editT:'Edit details',editSave:'Save changes',editHint:'Picked the wrong book? Retype the title and choose again; the cover follows.',
+edit:'Edit',editT:'Edit details',editSave:'Save changes',editHint:'Picked the wrong book? Retype the title and choose again; the cover follows. If you change the title without picking, the cover is searched again.',
 errNet:"Can't reach the book database. Use the GitHub Pages version.",errKey:'{m} (API key in use). A new key can take a few minutes to work.',errNoKey:'{m}. Add a Google Books API key in Settings.',gSt:'Google Books error ({s})',gNet:"Can't reach Google Books",libSt:'Book database error ({s})',libNet:"Can't reach the book database",
 syncFail:"Couldn't sync; saved on this device",badImg:"Couldn't read that photo",
 setT:'Settings',lang:'Language',theme:'Theme',themeCur:'Night Library',soon:'Coming soon',music:'Background music',musicOff:'Not yet',data:'Data',cloudOn:'Synced with your Claude account.',exp:'Copy backup',expHint:'Copies your whole list to the clipboard so you can keep it in Notes. Use "Import backup" on a new device.',imp:'Import backup',impPh:'Paste a backup here',impGo:'Import',copied:'Copied',copyFail:"Couldn't copy, try again",impN:'Imported {n} new books',impBad:"That doesn't look like a backup",adv:'Advanced',keyL:'Google Books API key (optional)',keyBuilt:'This site has a built-in key; usually leave this blank.',keyNone:'A key makes search and covers more reliable.',keyLocal:'A key you enter is saved on this device only.',keySave:'Save key',keySaved:'Saved',keyCleared:'Key cleared'}
@@ -248,9 +248,10 @@ let books=[],tab='want',filt='all',q='',dbx=null,uid=null,cloud=false,ready=fals
 try{if(localStorage.getItem('mylib-view')==='cover')view='cover'}catch(e){}
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const okCover=c=>typeof c==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(c)&&c.length<300000;
 const okUrl=u=>typeof u==='string'&&u.length<700&&/^https:\/\/(books\.google\.com|books\.googleusercontent\.com|covers\.openlibrary\.org)\/[^\s"'<>]+$/.test(u);
-const hasCov=b=>okCover(b.cover)||okUrl(b.coverUrl);
+const hasCov=b=>okUrl(b.coverUrl);
+const LIM={title:200,author:200,review:1000,source:40};
+const cut=(v,n)=>String(v||'').slice(0,n);
 const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.codePointAt(0))|0;return Math.abs(h)};
 const look=b=>{const h=hash(b.title+b.id);const c=COLORS[h%COLORS.length];return{bg:c[0],fg:c[1],h:170+(h>>4)%46,w:Math.min(58,34+[...b.title].length*2+(h>>8)%6)}};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -264,21 +265,11 @@ function dupOf(title,author,exceptId){
 }
 
 function covHTML(b,extra=''){
-  if(okCover(b.cover))return `<img class="cov" src="${b.cover}" alt="" ${extra}>`;
   const L=look(b);
   if(okUrl(b.coverUrl))return `<img class="cov" src="${esc(b.coverUrl)}" alt="" referrerpolicy="no-referrer" data-fb="${esc([...b.title].slice(0,7).join(''))}" data-bg="${L.bg}" data-fg="${L.fg}" ${extra}>`;
   return `<span class="cov" style="background:${L.bg};color:${L.fg}" ${extra}>${esc([...b.title].slice(0,7).join(''))}</span>`;
 }
 document.addEventListener('error',e=>{const im=e.target;if(im&&im.tagName==='IMG'&&im.dataset.fb!==undefined){const sp=document.createElement('span');sp.className=im.className;sp.style.background=im.dataset.bg;sp.style.color=im.dataset.fg;sp.textContent=im.dataset.fb;im.replaceWith(sp)}},true);
-function pickCover(cb){
-  const inp=document.createElement('input');inp.type='file';inp.accept='image/*';
-  inp.onchange=()=>{const f=inp.files&&inp.files[0];if(!f)return;const url=URL.createObjectURL(f);const im=new Image();
-    im.onload=()=>{const W=300,H=450,s=Math.max(W/im.width,H/im.height);const cv=document.createElement('canvas');cv.width=W;cv.height=H;
-      const x=cv.getContext('2d');const w=im.width*s,h=im.height*s;x.drawImage(im,(W-w)/2,(H-h)/2,w,h);URL.revokeObjectURL(url);
-      let qy=.75,d=cv.toDataURL('image/jpeg',qy);while(d.length>120000&&qy>.35){qy-=.1;d=cv.toDataURL('image/jpeg',qy)}cb(d)};
-    im.onerror=()=>{URL.revokeObjectURL(url);toast(t('badImg'))};im.src=url};
-  inp.click();
-}
 
 /* ---- 搵書 ---- */
 const myKey=()=>{try{return localStorage.getItem('mylib-gbkey')||''}catch(e){return''}};
@@ -347,7 +338,7 @@ function suggest(ti,box,hint,onPick,onType){
 
 /* ---- 儲存 ---- */
 function loadLocal(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
-function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(books))}catch(e){}}
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(books))}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22))toast(t('full'))}}
 async function put(b){
   const i=books.findIndex(x=>x.id===b.id);if(i<0)books.push(b);else books[i]=b;saveLocal();render();
   if(cloud){try{await dbx.doc('data/users/'+uid+'/'+b.id).set(b)}catch(e){toast(t('syncFail'))}}
@@ -356,7 +347,8 @@ async function remove(id){
   books=books.filter(x=>x.id!==id);saveLocal();render();
   if(cloud){try{await dbx.doc('data/users/'+uid+'/'+id).delete()}catch(e){}}
 }
-function toast(m){$('sub').textContent=m;setTimeout(subline,3000)}
+let toastT=0;
+function toast(m){toastT=Date.now()+3500;$('sub').textContent=m;setTimeout(subline,3600)}
 
 /* ---- 畫面 ---- */
 function applyLang(){
@@ -367,7 +359,7 @@ function applyLang(){
 }
 function counts(){const c={want:0,buy:0,reading:0,done:0};books.forEach(b=>c[b.status]++);return c}
 function subline(){
-  if(!ready)return;
+  if(!ready||Date.now()<toastT)return;
   const c=counts();
   $('sub').innerHTML=[['want',c.want],['buy',c.buy],['readingS',c.reading],['done',c.done]].map(([k,v])=>`<span><b>${v}</b>${esc(t(k))}</span>`).join('<i aria-hidden="true"></i>');
 }
@@ -432,9 +424,9 @@ const hdr=(left,title,right)=>`<div class="grab"></div><div class="sh">${left||'
 const optRow=(id,items,cur)=>`<div class="row" id="${id}">${items.map(([v,l])=>`<button type="button" class="opt" data-v="${v}" aria-pressed="${v===cur}">${esc(l)}</button>`).join('')}</div>`;
 const pickRow=box=>box.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;box.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',o===b));box.dispatchEvent(new Event('pick'))});
 const picked=id=>$(id).querySelector('[aria-pressed=true]').dataset.v;
-function coverButton(){return `<button type="button" class="covbtn" id="fC"><span class="cov" style="background:#E2D8C6;color:#6B6152">${esc(t('cover'))}</span><span><span id="fCt">${esc(t('covAuto'))}</span><br><span style="font-weight:400;font-size:13px;color:#6B6152">${esc(t('covAuto2'))}</span></span></button>`}
-function setPrev(src,remote,txt){$('fC').querySelector('.cov').outerHTML=`<img class="cov" src="${esc(src)}" alt=""${remote?' referrerpolicy="no-referrer"':''}>`;$('fCt').textContent=txt}
-const titleField=ph=>`<div class="fld"><label for="fT">${esc(t('fTitle'))}</label><input id="fT" required autocomplete="off" placeholder="${esc(ph)}" role="combobox" aria-autocomplete="list" aria-controls="sug" aria-expanded="false"><div class="sug" id="sug" role="listbox" hidden></div><p class="hint" id="apiHint" hidden></p><div id="dupBox"></div></div>`;
+function coverButton(){return `<div class="covbtn" id="fC"><span class="cov" style="background:#E2D8C6;color:#6B6152">${esc(t('cover'))}</span><span><span id="fCt">${esc(t('covAuto'))}</span><br><span style="font-weight:400;font-size:13px;color:#6B6152">${esc(t('covAuto2'))}</span></span></div>`}
+function setPrev(src,txt){$('fC').querySelector('.cov').outerHTML=`<img class="cov" src="${esc(src)}" alt="" referrerpolicy="no-referrer">`;$('fCt').textContent=txt}
+const titleField=ph=>`<div class="fld"><label for="fT">${esc(t('fTitle'))}</label><input id="fT" required maxlength="200" autocomplete="off" placeholder="${esc(ph)}" role="combobox" aria-autocomplete="list" aria-controls="sug" aria-expanded="false"><div class="sug" id="sug" role="listbox" hidden></div><p class="hint" id="apiHint" hidden></p><div id="dupBox"></div></div>`;
 function dupCheck(exceptId){
   const d=dupOf($('fT').value,$('fA').value,exceptId);const go=$('sheet').querySelector('.go');
   if(d){$('dupBox').innerHTML=`<div class="dup"><span>${esc(t('dup',{s:t('sn_'+d.status)}))}</span><button type="button" id="dupGo">${esc(t('dupOpen'))}</button></div>`;$('dupGo').onclick=()=>{tab=d.status==='buy'?'want':d.status;render();bookSheet(d.id)};go.disabled=true}
@@ -444,10 +436,10 @@ function dupCheck(exceptId){
 
 function addSheet(){
   const def=tab==='reading'?'reading':tab==='done'?'done':(filt==='buy'?'buy':'want');
-  let cov='',covUrl='';
+  let covUrl='';
   open(`${hdr(`<button class="lnk" data-a="close">${esc(t('cancel'))}</button>`,t('addT'))}
   <form id="addF">${titleField(t('fTitlePh'))}
-  <div class="fld"><label for="fA">${esc(t('fAuthor'))}</label><input id="fA" autocomplete="off"></div>
+  <div class="fld"><label for="fA">${esc(t('fAuthor'))}</label><input id="fA" maxlength="200" autocomplete="off"></div>
   ${coverButton()}
   <div class="fld"><span class="lbl">${esc(t('putTo'))}</span>${optRow('fS',[['want',t('stWant')],['buy',t('stBuy')],['reading',t('stReading')],['done',t('stDone')]],def)}</div>
   <div class="fld"><label for="fP">${esc(t('fPages'))}</label><input id="fP" type="number" inputmode="numeric" min="1"></div>
@@ -457,15 +449,14 @@ function addSheet(){
   $('fS').addEventListener('pick',()=>{$('sheet').querySelector('.go').textContent=t(picked('fS')==='done'?'addGoDone':'addGo')});
   suggest($('fT'),$('sug'),$('apiHint'),x=>{
     if(x.author)$('fA').value=x.author;if(x.pages&&!$('fP').value)$('fP').value=x.pages;
-    if(x.img&&!cov){covUrl=x.img;setPrev(x.img,true,t('covFound'))}dupCheck();$('fA').focus();
+    if(x.img){covUrl=x.img;setPrev(x.img,t('covFound'))}dupCheck();$('fA').focus();
   },()=>{covUrl='';dupCheck()});
   $('fA').addEventListener('input',()=>dupCheck());
-  $('fC').addEventListener('click',()=>pickCover(d=>{cov=d;setPrev(d,false,t('covOwn'))}));
   $('addF').addEventListener('submit',e=>{
     e.preventDefault();const title=$('fT').value.trim();if(!title||dupCheck())return;
     const st=picked('fS'),pages=+$('fP').value||0;
-    const b={id:'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),title,author:$('fA').value.trim(),status:st,pages,page:0,rating:0,review:'',source:picked('fSrc'),added:today()};
-    if(okCover(cov))b.cover=cov;else if(okUrl(covUrl))b.coverUrl=covUrl;
+    const b={id:'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:cut(title,LIM.title),author:cut($('fA').value.trim(),LIM.author),status:st,pages,page:0,rating:0,review:'',source:picked('fSrc'),added:today()};
+    if(okUrl(covUrl))b.coverUrl=covUrl;
     if(st==='reading'||st==='done')b.started=today();
     if(st==='done'){b.finished=today();b.page=pages}
     put(b);tab=st==='buy'?'want':st;render();
@@ -486,12 +477,11 @@ function bookSheet(id){
     <button class="go" data-a="savep">${esc(t('saveP'))}</button><button class="alt" data-a="finish">${esc(t('finish'))}</button>`;
   }else{
     body=`<div class="fld"><span class="lbl">${esc(t('rating'))}</span><div class="stars" id="stars">${[1,2,3,4,5].map(n=>`<button data-a="rate" data-n="${n}" aria-label="${esc(t('stars',{n}))}" aria-pressed="${n<=b.rating}">${star(n<=b.rating,34)}</button>`).join('')}</div></div>
-    <div class="fld"><label for="rev">${esc(t('review'))}</label><textarea id="rev" placeholder="${esc(t('reviewPh'))}">${esc(b.review||'')}</textarea></div>
+    <div class="fld"><label for="rev">${esc(t('review'))}</label><textarea id="rev" maxlength="1000" placeholder="${esc(t('reviewPh'))}">${esc(b.review||'')}</textarea></div>
     <button class="go" data-a="saver">${esc(t('save'))}</button><button class="alt" data-a="reread">${esc(t('reread'))}</button>`;
   }
-  const cv=hasCov(b)?t('changeCov'):t('addCov');
   open(`${hdr(`<button class="lnk" data-a="edit">${esc(t('edit'))}</button>`,t('sn_'+b.status),`<button class="lnk" data-a="close">${esc(t('fin'))}</button>`)}
-  <div class="big"><button data-a="cover" aria-label="${esc(cv)}" style="border:0;padding:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;flex:none">${covHTML(b)}<span style="font-size:13px;font-weight:700;color:#7A2E2E">${esc(cv)}</span></button><div><div class="ti">${esc(b.title)}</div><div class="au" style="color:#6B6152">${esc(b.author||'')}</div>
+  <div class="big"><span style="flex:none">${covHTML(b)}</span><div><div class="ti">${esc(b.title)}</div><div class="au" style="color:#6B6152">${esc(b.author||'')}</div>
   <div class="meta">${[b.source?t('mFrom',{s:srcName(b.source)}):'',b.added?t('mAdded',{d:fmt(b.added)}):'',b.started?t('mStarted',{d:fmt(b.started)}):'',b.finished?t('mFinished',{d:fmt(b.finished)}):''].filter(Boolean).map(esc).join(' · ')}</div></div></div>
   ${hasCov(b)?'':`<button class="alt" data-a="autocov">${esc(t('autoCov'))}</button><p class="hint" id="acMsg"></p>`}${body}<button class="del" data-a="del">${esc(t('del'))}</button>`);
   $('sheet').dataset.id=id;
@@ -499,29 +489,27 @@ function bookSheet(id){
 
 function editSheet(id){
   const b=books.find(x=>x.id===id);if(!b)return;
-  let cov='',covUrl='',picked2=false;
+  let covUrl='',picked2=false;
   open(`${hdr(`<button class="lnk" data-a="back">${esc(t('cancel'))}</button>`,t('editT'))}
   <form id="edF">${titleField(t('fTitlePh'))}<p class="hint">${esc(t('editHint'))}</p>
-  <div class="fld"><label for="fA">${esc(t('fAuthor'))}</label><input id="fA" autocomplete="off"></div>
+  <div class="fld"><label for="fA">${esc(t('fAuthor'))}</label><input id="fA" maxlength="200" autocomplete="off"></div>
   ${coverButton()}
   <div class="fld"><label for="fP">${esc(t('fPages'))}</label><input id="fP" type="number" inputmode="numeric" min="1"></div>
   <button class="go" type="submit">${esc(t('editSave'))}</button></form>`);
   $('fT').value=b.title;$('fA').value=b.author||'';$('fP').value=b.pages||'';
-  if(hasCov(b))setPrev(okCover(b.cover)?b.cover:b.coverUrl,!okCover(b.cover),okCover(b.cover)?t('covOwn'):t('covFound'));
+  if(hasCov(b))setPrev(b.coverUrl,t('covFound'));
   suggest($('fT'),$('sug'),$('apiHint'),x=>{
     $('fA').value=x.author||'';if(x.pages)$('fP').value=x.pages;picked2=true;
-    if(x.img){covUrl=x.img;cov='';setPrev(x.img,true,t('covFound'))}dupCheck(id);$('fA').focus();
+    if(x.img){covUrl=x.img;setPrev(x.img,t('covFound'))}dupCheck(id);$('fA').focus();
   },()=>dupCheck(id));
   $('fA').addEventListener('input',()=>dupCheck(id));
-  $('fC').addEventListener('click',()=>pickCover(d=>{cov=d;covUrl='';setPrev(d,false,t('covOwn'))}));
   $('edF').addEventListener('submit',e=>{
     e.preventDefault();const title=$('fT').value.trim();if(!title||dupCheck(id))return;
-    const c={...b,title,author:$('fA').value.trim(),pages:+$('fP').value||0};
+    const c={...b,title:cut(title,LIM.title),author:cut($('fA').value.trim(),LIM.author),pages:+$('fP').value||0};
     if(c.page&&c.pages&&c.page>c.pages)c.page=c.pages;
     const changed=norm(c.title)!==norm(b.title)||norm(c.author)!==norm(b.author);
-    if(cov){c.cover=cov;delete c.coverUrl}
-    else if(covUrl){c.coverUrl=covUrl;delete c.cover}
-    else if(changed&&!picked2&&b.coverUrl&&!b.cover)delete c.coverUrl;
+    if(covUrl)c.coverUrl=covUrl;
+    else if(changed&&!picked2)delete c.coverUrl;
     put(c);if(!hasCov(c)&&!apiDown)autoCover(c);bookSheet(id);
   });
 }
@@ -533,14 +521,13 @@ $('sheet').addEventListener('click',e=>{
   if(a==='back')return bookSheet(id);
   const b={...books.find(x=>x.id===id)};if(!b.id)return;
   if(a==='edit')return editSheet(id);
-  if(a==='cover'){pickCover(d=>{const c={...books.find(x=>x.id===id)};c.cover=d;delete c.coverUrl;put(c);bookSheet(id)});return}
   if(a==='autocov'){el.disabled=true;el.textContent=t('searching');autoCover(b).then(r=>{if(r==='ok')bookSheet(id);else{el.disabled=false;el.textContent=t('autoCov');$('acMsg').textContent=r==='err'?errMsg():t('noCov')}});return}
   if(a==='to'){b.status=el.dataset.s;put(b);bookSheet(id)}
   if(a==='start'){b.status='reading';b.started=today();put(b);close();tab='reading';render()}
   if(a==='savep'){b.page=Math.max(0,+$('pNow').value||0);b.pages=+$('pAll').value||0;if(b.pages&&b.page>b.pages)b.page=b.pages;put(b);close()}
   if(a==='finish'){b.status='done';b.finished=today();if(b.pages)b.page=b.pages;put(b);tab='done';render();bookSheet(id)}
   if(a==='rate'){const n=+el.dataset.n;$('stars').querySelectorAll('button').forEach(s=>{const on=+s.dataset.n<=n;s.setAttribute('aria-pressed',on);s.innerHTML=star(on,34)});$('stars').dataset.n=n}
-  if(a==='saver'){const n=+($('stars').dataset.n||b.rating||0);b.rating=n;b.review=$('rev').value.trim();put(b);close()}
+  if(a==='saver'){const n=+($('stars').dataset.n||b.rating||0);b.rating=n;b.review=cut($('rev').value.trim(),LIM.review);put(b);close()}
   if(a==='reread'){b.status='reading';b.started=today();b.page=0;put(b);close();tab='reading';render()}
   if(a==='del'){if(pendingDel===id){remove(id);close()}else{pendingDel=id;el.textContent=t('delC')}}
 });
@@ -563,7 +550,7 @@ function settingsSheet(){
   pickRow($('lgRow'));
   $('lgRow').addEventListener('pick',()=>{lang=picked('lgRow');try{localStorage.setItem('mylib-lang',lang)}catch(e){}applyLang();render();settingsSheet()});
 }
-const cleanBook=x=>({id:String(x.id),title:String(x.title),author:String(x.author||''),status:x.status,pages:+x.pages||0,page:+x.page||0,rating:Math.min(5,Math.max(0,+x.rating||0)),review:String(x.review||''),source:String(x.source||''),added:String(x.added||''),started:String(x.started||''),finished:String(x.finished||''),...(okCover(x.cover)?{cover:x.cover}:{}),...(okUrl(x.coverUrl)?{coverUrl:x.coverUrl}:{})});
+const cleanBook=x=>({id:String(x.id).slice(0,40),title:cut(x.title,LIM.title),author:cut(x.author,LIM.author),status:x.status,pages:+x.pages||0,page:+x.page||0,rating:Math.min(5,Math.max(0,+x.rating||0)),review:cut(x.review,LIM.review),source:cut(x.source,LIM.source),added:String(x.added||''),started:String(x.started||''),finished:String(x.finished||''),...(okUrl(x.coverUrl)?{coverUrl:x.coverUrl}:{})});
 document.addEventListener('click',async e=>{
   const el=e.target.closest('[data-b]');if(!el)return;const a=el.dataset.b;
   if(a==='close')return close();
@@ -590,6 +577,7 @@ addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['want','re
 
 applyLang();
 books=loadLocal();
+if(books.some(b=>b.cover)){books=books.map(b=>{if(!b.cover)return b;const c={...b};delete c.cover;return c});saveLocal()}
 const fallback=setTimeout(()=>{if(!ready){ready=true;render()}},10000);
 render();
 (async()=>{
@@ -600,7 +588,7 @@ render();
     uid=await u.id();if(!uid)throw 0;dbx=d;
     d.collection('data/users/'+uid).onSnapshot(snap=>{
       if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length&&!ready)return;
-      cloud=true;books=snap.docs.map(s=>({...s.data()}));saveLocal();
+      cloud=true;books=snap.docs.map(s=>{const c={...s.data()};delete c.cover;return c});saveLocal();
       clearTimeout(fallback);ready=true;render();
     },()=>{clearTimeout(fallback);ready=true;render()});
   }catch(e){clearTimeout(fallback);ready=true;render()}

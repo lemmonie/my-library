@@ -7,7 +7,8 @@
 - 三個清單：待讀（再分想讀／想買）、閱讀中（有頁數進度）、完讀（五星評分＋短評）
 - 書架設計：書脊直排企喺木書架上，亦可以轉做封面向外擺
 - 打書名會有建議（先搵 Google Books，冇封面或者失敗就搵 Open Library），揀咗會自動填作者、頁數同封面；冇揀都會喺加書之後自動搵封面
-- 封面相：亦可以自己揀相簿、截圖或者影相，會縮到 300×450 JPEG 再存（優先過自動封面）
+- 已經移除「自己影相做封面」，封面只用自動搵到嘅網址（coverUrl），確保 localStorage 唔會爆；舊資料入面嘅 cover 會喺載入時自動刪走
+- 字數上限：書名、作者 200 字，短評 1000 字；儲存失敗（空間滿）會喺頂部顯示提示
 - Claude 連結版本連唔到外面網站，自動搵書同封面只喺 GitHub Pages 或本機版本用到；出錯會顯示真正原因（例如 429）
 - Google Books API key：`index.html` script 頂部 `GB_KEY` 係全網站預設 key（喺 Google Cloud 限制咗只限 Books API 同 https://lemmonie.github.io/*）；「備份同設定」亦可以填自己嘅 key（存喺 localStorage `mylib-gbkey`），避免共用免費額度被限制
 - 完讀頁有統計：今年讀完幾多本、頁數、平均評分
@@ -24,7 +25,7 @@
 - 介面文字預設廣東話；所有字串喺 script 嘅 `I18N` 入面（yue / zh / en），加字要三種語言都加
 
 ## 資料
-- 每本書：id, title, author, status (want|buy|reading|done), pages, page, rating, review, source, added, started, finished, cover（自己張相，data URL）, coverUrl（自動封面，只接受 books.google.com / googleusercontent / covers.openlibrary.org 嘅 https 網址）
+- 每本書：id, title, author, status (want|buy|reading|done), pages, page, rating, review, source, added, started, finished, coverUrl（自動封面，只接受 books.google.com / googleusercontent / covers.openlibrary.org 嘅 https 網址）
 - 原本喺 Claude 網頁版度，資料存喺 Claude 帳戶（db capability）；喺本機打開會自動改用 localStorage（key：`mylib-books-v1`）
 
 ## 之後可能做
