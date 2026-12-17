@@ -9,7 +9,7 @@
 - 打書名會有建議（先搵 Google Books，冇封面或者失敗就搵 Open Library），揀咗會自動填作者、頁數同封面；冇揀都會喺加書之後自動搵封面
 - 封面相：亦可以自己揀相簿、截圖或者影相，會縮到 300×450 JPEG 再存（優先過自動封面）
 - Claude 連結版本連唔到外面網站，自動搵書同封面只喺 GitHub Pages 或本機版本用到；出錯會顯示真正原因（例如 429）
-- 「備份同設定」可以填自己嘅 Google Books API key（存喺 localStorage `mylib-gbkey`），避免共用免費額度被限制
+- Google Books API key：`index.html` script 頂部 `GB_KEY` 係全網站預設 key（喺 Google Cloud 限制咗只限 Books API 同 https://lemmonie.github.io/*）；「備份同設定」亦可以填自己嘅 key（存喺 localStorage `mylib-gbkey`），避免共用免費額度被限制
 - 完讀頁有統計：今年讀完幾多本、頁數、平均評分
 - 備份：將成個書單複製成 JSON，之後可以貼返入嚟匯入
 

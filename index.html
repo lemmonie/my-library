@@ -182,6 +182,8 @@ img.cov{object-fit:cover;writing-mode:horizontal-tb;padding:0;background:#ccc}
 
 <script>
 {
+// ▼ 喺兩個引號中間貼 Google Books API key（記得喺 Google Cloud 限制只可以喺 https://lemmonie.github.io/* 用）
+const GB_KEY='';
 const KEY='mylib-books-v1';
 const COLORS=[['#6E1F2A','#F3DFA8'],['#1E5A46','#F3DFA8'],['#1F2E57','#EBD49A'],['#9A6A1F','#2A1A0C'],['#4E2A55','#F1DDB0'],['#1D4F55','#F3DFA8'],['#4F4E20','#F5E6BE'],['#8A3A1E','#F7E2B8'],['#2C3242','#E6C98A'],['#D9C49A','#3A2416'],['#6B3F25','#F6E2B4'],['#2F4A26','#F0DCA4']];
 let books=[],tab='want',filt='all',q='',dbx=null,uid=null,cloud=false,ready=false,pendingDel=null,view='spine',newCover='',newCoverUrl='',apiDown=false,sugAbort=null,sugTimer=0,sugList=[];
@@ -207,7 +209,8 @@ function pickCover(cb){
 const $=i=>document.getElementById(i);
 document.addEventListener('error',e=>{const im=e.target;if(im&&im.tagName==='IMG'&&im.dataset.fb!==undefined){const sp=document.createElement('span');sp.className=im.className;sp.style.background=im.dataset.bg;sp.style.color=im.dataset.fg;sp.textContent=im.dataset.fb;im.replaceWith(sp)}},true);
 let lastErr='';
-const gkey=()=>{try{return localStorage.getItem('mylib-gbkey')||''}catch(e){return''}};
+const myKey=()=>{try{return localStorage.getItem('mylib-gbkey')||''}catch(e){return''}};
+const gkey=()=>myKey()||GB_KEY;
 const dedupe=arr=>{const seen=new Set();return arr.filter(x=>{const k=x.title+'|'+x.author;if(!x.title||seen.has(k))return false;seen.add(k);return true})};
 async function gb(query,signal){
   const k=gkey();
@@ -235,7 +238,7 @@ async function searchBooks(query,signal,plain){
 }
 function errMsg(){
   if(apiDown)return '連唔到書庫。Claude 連結版本用唔到自動搵書，要用 GitHub Pages 版。';
-  if(lastErr)return lastErr+'。Google Books 冇 API key 時好易俾佢限制，可以喺右上角「備份同設定」加一個免費 key 再試。';
+  if(lastErr)return lastErr+'。Google Books 冇 API key 時好易俾佢限制，可以喺右上角「備份同設定」加一個免費 key，或者喺 index.html 頂部嘅 GB_KEY 加預設 key。';
   return '';
 }
 async function autoCover(b){
@@ -413,8 +416,8 @@ function backupSheet(){
   <p class="hint">${cloud?'你嘅書單已經同你嘅 Claude 帳戶同步。':'書單暫時只存喺呢部機。'}想另外留一份，可以複製以下內容貼去備忘錄；換機時貼返入嚟就得。</p>
   <div class="fld"><label for="bk">書單資料</label><textarea id="bk" style="min-height:140px;font-size:13px">${esc(JSON.stringify(books))}</textarea></div>
   <button class="go" data-b="copy">複製</button><button class="alt" data-b="imp">用上面嘅內容匯入</button><p class="hint" id="bkMsg"></p>
-  <div class="fld" style="margin-top:26px;border-top:1px solid rgba(168,128,47,.4);padding-top:14px"><label for="gk">Google Books API key（可以唔填）</label><input id="gk" autocomplete="off" spellcheck="false" placeholder="AIza…" value="${esc(gkey())}"></div>
-  <p class="hint">有 key 就唔會同其他人爭免費額度，搵書同封面會穩定好多。key 只會存喺呢部機。</p>
+  <div class="fld" style="margin-top:26px;border-top:1px solid rgba(168,128,47,.4);padding-top:14px"><label for="gk">Google Books API key（可以唔填）</label><input id="gk" autocomplete="off" spellcheck="false" placeholder="${GB_KEY?'已經有預設 key，唔使填':'AIza…'}" value="${esc(myKey())}"></div>
+  <p class="hint">${GB_KEY?'呢個網站已經內置咗 key，一般唔使填。':'有 key 就唔會同其他人爭免費額度，搵書同封面會穩定好多。'}填咗嘅 key 只會存喺呢部機，會優先使用。</p>
   <button class="alt" data-b="key">儲存 key</button><p class="hint" id="gkMsg"></p>`);
 }
 document.addEventListener('click',async e=>{
