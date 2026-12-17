@@ -79,7 +79,7 @@ nav.seg{max-width:1000px;margin:16px auto 0;padding:0 20px}
 </style>
 <header>
 <div><div class="lat">BIBLIOTHECA</div><h1 class="gilt">我的書房</h1><div class="orn" aria-hidden="true"><i></i><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg><i></i></div><div class="sub" id="sub">書架準備緊…</div></div>
-<button class="ib" id="backupBtn" aria-label="備份同匯入"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg></button>
+<button class="ib" id="backupBtn" aria-label="備份同設定"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
 <nav class="seg" aria-label="書單">
 <div class="segc" id="tabs">
@@ -206,19 +206,44 @@ function pickCover(cb){
 }
 const $=i=>document.getElementById(i);
 document.addEventListener('error',e=>{const im=e.target;if(im&&im.tagName==='IMG'&&im.dataset.fb!==undefined){const sp=document.createElement('span');sp.className=im.className;sp.style.background=im.dataset.bg;sp.style.color=im.dataset.fg;sp.textContent=im.dataset.fb;im.replaceWith(sp)}},true);
-async function searchBooks(query,signal){
-  const r=await fetch('https://www.googleapis.com/books/v1/volumes?maxResults=8&printType=books&q='+encodeURIComponent(query),{signal});
-  if(!r.ok)throw new Error('http');
-  const j=await r.json();const seen=new Set();
+let lastErr='';
+const gkey=()=>{try{return localStorage.getItem('mylib-gbkey')||''}catch(e){return''}};
+const dedupe=arr=>{const seen=new Set();return arr.filter(x=>{const k=x.title+'|'+x.author;if(!x.title||seen.has(k))return false;seen.add(k);return true})};
+async function gb(query,signal){
+  const k=gkey();
+  const r=await fetch('https://www.googleapis.com/books/v1/volumes?maxResults=8&printType=books&q='+encodeURIComponent(query)+(k?'&key='+encodeURIComponent(k):''),{signal});
+  if(!r.ok){const e=new Error('http');e.st=r.status;throw e}
+  const j=await r.json();
   return (j.items||[]).map(it=>{const v=it.volumeInfo||{};let img=v.imageLinks?(v.imageLinks.thumbnail||v.imageLinks.smallThumbnail||''):'';
     img=String(img).replace(/^http:/,'https:').replace('&edge=curl','');
-    return{title:String(v.title||''),author:Array.isArray(v.authors)?v.authors.map(String).join('、'):'',pages:Math.max(0,+v.pageCount||0),year:String(v.publishedDate||'').slice(0,4),img:okUrl(img)?img:''}})
-    .filter(x=>{const k=x.title+'|'+x.author;if(!x.title||seen.has(k))return false;seen.add(k);return true});
+    return{title:String(v.title||''),author:Array.isArray(v.authors)?v.authors.map(String).join('、'):'',pages:Math.max(0,+v.pageCount||0),year:String(v.publishedDate||'').slice(0,4),img:okUrl(img)?img:''}});
+}
+async function ol(query,signal){
+  const r=await fetch('https://openlibrary.org/search.json?limit=8&fields=title,author_name,number_of_pages_median,first_publish_year,cover_i&q='+encodeURIComponent(query),{signal});
+  if(!r.ok){const e=new Error('http');e.st=r.status;throw e}
+  const j=await r.json();
+  return (j.docs||[]).map(d=>{const img=Number.isInteger(d.cover_i)?'https://covers.openlibrary.org/b/id/'+d.cover_i+'-M.jpg':'';
+    return{title:String(d.title||''),author:Array.isArray(d.author_name)?d.author_name.map(String).join('、'):'',pages:Math.max(0,+d.number_of_pages_median||0),year:d.first_publish_year?String(d.first_publish_year):'',img:okUrl(img)?img:''}});
+}
+async function searchBooks(query,signal,plain){
+  let g=null,eg=null,o=null,eo=null;
+  try{g=await gb(query,signal)}catch(e){if(e.name==='AbortError')throw e;eg=e}
+  if(g&&g.some(x=>x.img)){lastErr='';return dedupe(g)}
+  try{o=await ol(plain||query,signal)}catch(e){if(e.name==='AbortError')throw e;eo=e}
+  if(!g&&!o){const st=(eg&&eg.st)||(eo&&eo.st);lastErr=st?`書庫回應錯誤（${st}）`:'連唔到書庫';const e=new Error(lastErr);e.net=!st;throw e}
+  lastErr='';return dedupe([...(g||[]),...(o||[])]);
+}
+function errMsg(){
+  if(apiDown)return '連唔到書庫。Claude 連結版本用唔到自動搵書，要用 GitHub Pages 版。';
+  if(lastErr)return lastErr+'。Google Books 冇 API key 時好易俾佢限制，可以喺右上角「備份同設定」加一個免費 key 再試。';
+  return '';
 }
 async function autoCover(b){
-  try{const res=await searchBooks('intitle:'+b.title+(b.author?' inauthor:'+b.author:''));const hit=res.find(x=>x.img)||(b.author?(await searchBooks(b.title)).find(x=>x.img):null);
-    if(!hit)return false;const cur=books.find(x=>x.id===b.id);if(!cur||hasCov(cur))return true;await put({...cur,coverUrl:hit.img,pages:cur.pages||hit.pages});return true}
-  catch(e){apiDown=true;return false}
+  try{const plain=b.title+(b.author?' '+b.author:'');
+    const res=await searchBooks('intitle:'+b.title+(b.author?' inauthor:'+b.author:''),undefined,plain);
+    let hit=res.find(x=>x.img);if(!hit&&b.author)hit=(await searchBooks(b.title,undefined,b.title)).find(x=>x.img);
+    if(!hit)return 'none';const cur=books.find(x=>x.id===b.id);if(!cur||hasCov(cur))return 'ok';await put({...cur,coverUrl:hit.img,pages:cur.pages||hit.pages});return 'ok'}
+  catch(e){if(e.net)apiDown=true;return 'err'}
 }
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.codePointAt(0))|0;return Math.abs(h)};
@@ -305,7 +330,7 @@ function close(){$('scrim').classList.remove('on');pendingDel=null}
 
 function addSheet(){
   open(`<div class="grab"></div><div class="sh"><button class="lnk" data-a="close">取消</button><h2 id="shT">加書</h2><span style="width:44px"></span></div>
-  <form id="addF"><div class="fld"><label for="fT">書名</label><input id="fT" required autocomplete="off" placeholder="打書名，會幫你搵" role="combobox" aria-autocomplete="list" aria-controls="sug" aria-expanded="false"><div class="sug" id="sug" role="listbox" aria-label="建議書名" hidden></div><p class="hint" id="apiHint" hidden>呢個版本連唔到書庫，自動搵書同封面要喺 GitHub Pages 或者電腦打開嘅版本先用到。</p></div>
+  <form id="addF"><div class="fld"><label for="fT">書名</label><input id="fT" required autocomplete="off" placeholder="打書名，會幫你搵" role="combobox" aria-autocomplete="list" aria-controls="sug" aria-expanded="false"><div class="sug" id="sug" role="listbox" aria-label="建議書名" hidden></div><p class="hint" id="apiHint" hidden></p></div>
   <div class="fld"><label for="fA">作者（可以唔填）</label><input id="fA" autocomplete="off"></div>
   <button type="button" class="covbtn" id="fC"><span class="cov" style="background:#E2D8C6;color:#6B6152">封面</span><span>封面會自動搵<br><span style="font-weight:400;font-size:13px;color:#6B6152">都可以撳呢度用自己張相</span></span></button>
   <div class="fld"><span class="lbl">放去</span><div class="row" id="fS"><button type="button" class="opt" data-s="want" aria-pressed="true">想讀</button><button type="button" class="opt" data-s="buy" aria-pressed="false">想買</button><button type="button" class="opt" data-s="reading" aria-pressed="false">而家讀緊</button></div></div>
@@ -316,13 +341,14 @@ function addSheet(){
   pick($('fS'));pick($('fSrc'));newCover='';newCoverUrl='';sugList=[];
   const setPrev=(src,remote,txt)=>{$('fC').querySelector('.cov').outerHTML=`<img class="cov" src="${esc(src)}" alt=""${remote?' referrerpolicy="no-referrer"':''}>`;$('fC').lastElementChild.firstChild.textContent=txt};
   const hideSug=()=>{$('sug').hidden=true;$('fT').setAttribute('aria-expanded','false')};
-  const showApiHint=()=>{if(apiDown)$('apiHint').hidden=false};showApiHint();
+  const showApiHint=()=>{const m=errMsg();$('apiHint').textContent=m;$('apiHint').hidden=!m};showApiHint();
   $('fT').addEventListener('input',()=>{
     newCoverUrl='';clearTimeout(sugTimer);if(sugAbort)sugAbort.abort();const v=$('fT').value.trim();
     if([...v].length<2||apiDown){hideSug();return}
     sugTimer=setTimeout(async()=>{
       sugAbort=new AbortController();
-      try{sugList=(await searchBooks(v,sugAbort.signal)).slice(0,6)}catch(err){if(err.name!=='AbortError'){apiDown=true;showApiHint();hideSug()}return}
+      try{sugList=(await searchBooks(v,sugAbort.signal)).slice(0,6)}catch(err){if(err.name!=='AbortError'){if(err.net)apiDown=true;showApiHint();hideSug()}return}
+      showApiHint();
       if(!sugList.length||$('fT').value.trim()!==v){hideSug();return}
       $('sug').innerHTML=sugList.map((x,i)=>`<button type="button" class="sgi" role="option" data-i="${i}">${x.img?`<img src="${esc(x.img)}" alt="" referrerpolicy="no-referrer">`:'<span class="ph"></span>'}<span><b>${esc(x.title)}</b><span>${esc([x.author,x.year].filter(Boolean).join(' · '))}</span></span></button>`).join('');
       $('sug').hidden=false;$('fT').setAttribute('aria-expanded','true');
@@ -371,7 +397,7 @@ $('sheet').addEventListener('click',e=>{
   if(a==='close')return close();
   const id=$('sheet').dataset.id;const b={...books.find(x=>x.id===id)};if(!b.id)return;
   if(a==='cover'){pickCover(d=>{const c={...books.find(x=>x.id===id)};c.cover=d;delete c.coverUrl;put(c);bookSheet(id)});return}
-  if(a==='autocov'){t.disabled=true;t.textContent='搵緊…';autoCover(b).then(ok=>{if(ok)bookSheet(id);else{t.disabled=false;t.textContent='自動搵封面';$('acMsg').textContent=apiDown?'呢個版本連唔到書庫，要喺 GitHub Pages 版先搵到。':'搵唔到呢本書嘅封面，可以撳封面用自己張相。'}});return}
+  if(a==='autocov'){t.disabled=true;t.textContent='搵緊…';autoCover(b).then(r=>{if(r==='ok')bookSheet(id);else{t.disabled=false;t.textContent='自動搵封面';$('acMsg').textContent=r==='err'?errMsg():'書庫搵唔到呢本書嘅封面，可以撳封面用自己張相。'}});return}
   if(a==='to'){b.status=t.dataset.s;put(b);bookSheet(id)}
   if(a==='start'){b.status='reading';b.started=today();put(b);close();tab='reading';render()}
   if(a==='savep'){b.page=Math.max(0,+$('pNow').value||0);b.pages=+$('pAll').value||0;if(b.pages&&b.page>b.pages)b.page=b.pages;put(b);close()}
@@ -383,14 +409,18 @@ $('sheet').addEventListener('click',e=>{
 });
 
 function backupSheet(){
-  open(`<div class="grab"></div><div class="sh"><span style="width:44px"></span><h2 id="shT">備份同匯入</h2><button class="lnk" data-b="close">完成</button></div>
+  open(`<div class="grab"></div><div class="sh"><span style="width:44px"></span><h2 id="shT">備份同設定</h2><button class="lnk" data-b="close">完成</button></div>
   <p class="hint">${cloud?'你嘅書單已經同你嘅 Claude 帳戶同步。':'書單暫時只存喺呢部機。'}想另外留一份，可以複製以下內容貼去備忘錄；換機時貼返入嚟就得。</p>
   <div class="fld"><label for="bk">書單資料</label><textarea id="bk" style="min-height:140px;font-size:13px">${esc(JSON.stringify(books))}</textarea></div>
-  <button class="go" data-b="copy">複製</button><button class="alt" data-b="imp">用上面嘅內容匯入</button><p class="hint" id="bkMsg"></p>`);
+  <button class="go" data-b="copy">複製</button><button class="alt" data-b="imp">用上面嘅內容匯入</button><p class="hint" id="bkMsg"></p>
+  <div class="fld" style="margin-top:26px;border-top:1px solid rgba(168,128,47,.4);padding-top:14px"><label for="gk">Google Books API key（可以唔填）</label><input id="gk" autocomplete="off" spellcheck="false" placeholder="AIza…" value="${esc(gkey())}"></div>
+  <p class="hint">有 key 就唔會同其他人爭免費額度，搵書同封面會穩定好多。key 只會存喺呢部機。</p>
+  <button class="alt" data-b="key">儲存 key</button><p class="hint" id="gkMsg"></p>`);
 }
 document.addEventListener('click',async e=>{
   const t=e.target.closest('[data-b]');if(!t)return;const a=t.dataset.b;
   if(a==='close')return close();
+  if(a==='key'){const v=$('gk').value.trim();try{if(v)localStorage.setItem('mylib-gbkey',v);else localStorage.removeItem('mylib-gbkey')}catch(err){}lastErr='';$('gkMsg').textContent=v?'儲存咗':'已經清除 key';return}
   if(a==='copy'){try{await navigator.clipboard.writeText($('bk').value);$('bkMsg').textContent='複製咗'}catch(err){$('bk').select();$('bkMsg').textContent='撳住文字揀「全選」再複製'}}
   if(a==='imp'){try{const arr=JSON.parse($('bk').value);if(!Array.isArray(arr))throw 0;let n=0;for(const x of arr){if(x&&x.id&&x.title&&['want','buy','reading','done'].includes(x.status)&&!books.some(b=>b.id===x.id)){await put({id:String(x.id),title:String(x.title),author:String(x.author||''),status:x.status,pages:+x.pages||0,page:+x.page||0,rating:Math.min(5,+x.rating||0),review:String(x.review||''),source:String(x.source||''),added:String(x.added||''),started:String(x.started||''),finished:String(x.finished||''),...(okCover(x.cover)?{cover:x.cover}:{}),...(okUrl(x.coverUrl)?{coverUrl:x.coverUrl}:{})});n++}}$('bkMsg').textContent=`匯入咗 ${n} 本新書`}catch(err){$('bkMsg').textContent='內容格式唔啱，匯入唔到'}}
 });
