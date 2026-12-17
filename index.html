@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的書房</title>
+<meta name="claude:search" content="A personal reading tracker styled as a library, with books shown as spines on wooden shelves. Keep a to-read and to-buy list, track books in progress with page counts, and give finished books a five-star rating and a short review. Books can carry a cover photo and be shown face-out. Similar to Goodreads shelves or a reading log.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--wall:#1E3A32;--wall2:#18302A;--wood:#6B4428;--wood2:#4A2E1A;--brass:#D9B45A;--ink:#F3ECDD;--mute:#B9C2B5;--paper:#F6F0E4;--pink:#2A2218;--serif:'Noto Serif TC','Songti TC',serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--wall);color:var(--ink);font:16px/1.55 -apple-system,'SF Pro Text','PingFang TC','Noto Sans TC',sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{max-width:1000px;margin:0 auto;padding:28px 20px 8px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+h1{font:700 40px/1.05 var(--serif);margin:0;letter-spacing:1px}
+.sub{color:var(--mute);font-size:14px;margin-top:6px}
+.ib{width:44px;height:44px;border-radius:22px;border:0;background:rgba(255,255,255,.1);color:var(--ink);display:grid;place-items:center;flex:none}
+nav.seg{max-width:1000px;margin:14px auto 0;padding:0 20px}
+.segc{display:flex;padding:3px;border-radius:12px;background:rgba(0,0,0,.25)}
+.segc button{flex:1;height:38px;border:0;border-radius:9px;background:transparent;color:var(--mute);font-weight:600;font-size:15px}
+.segc button[aria-pressed=true]{background:var(--paper);color:var(--pink)}
+.tools{max-width:1000px;margin:12px auto 0;padding:0 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search{flex:1 1 200px;display:flex;align-items:center;gap:8px;height:42px;padding:0 12px;border-radius:12px;background:rgba(0,0,0,.22)}
+.search input{flex:1;border:0;background:transparent;color:var(--ink);font-size:16px;outline:none}
+.search input::placeholder{color:#9EAA9C}
+.chip{height:36px;padding:0 14px;border-radius:18px;border:1px solid rgba(255,255,255,.22);background:transparent;color:var(--ink);font-size:14px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:#2A2218}
+.vt{display:flex;padding:3px;border-radius:12px;background:rgba(0,0,0,.25);margin-inline-start:auto}
+.vt button{height:34px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:var(--mute);font-size:14px;font-weight:600}
+.vt button[aria-pressed=true]{background:rgba(255,255,255,.14);color:var(--ink)}
+</style>
+<header>
+<div><h1>我的書房</h1><div class="sub" id="sub">書架準備緊…</div></div>
+<button class="ib" id="backupBtn" aria-label="備份同匯入"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg></button>
+</header>
+<nav class="seg" aria-label="書單">
+<div class="segc" id="tabs">
+<button data-t="want" aria-pressed="true">待讀</button>
+<button data-t="reading" aria-pressed="false">閱讀中</button>
+<button data-t="done" aria-pressed="false">完讀</button>
+</div>
+</nav>
+<div class="tools">
+<label class="search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#9EAA9C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="搜尋書名或作者" aria-label="搜尋書名或作者"></label>
+<span id="chips" style="display:flex;gap:8px">
+<button class="chip" data-f="all" aria-pressed="true">全部</button>
+<button class="chip" data-f="want" aria-pressed="false">想讀</button>
+<button class="chip" data-f="buy" aria-pressed="false">想買</button>
+</span>
+<span class="vt" id="vt" aria-label="顯示方式"><button data-v="spine" aria-pressed="true">書脊</button><button data-v="cover" aria-pressed="false">封面</button></span>
+</div>
+
+<style>
+main{max-width:1000px;margin:0 auto;padding:18px 20px 120px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.stat{background:rgba(0,0,0,.22);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font:700 26px/1.1 var(--serif);color:var(--brass)}
+.stat span{font-size:13px;color:var(--mute)}
+.shelf{position:relative;display:flex;align-items:flex-end;gap:3px;padding:16px 14px 0;min-height:226px;background:linear-gradient(var(--wall2),var(--wall2))}
+.shelf::after{content:"";position:absolute;left:0;right:0;bottom:-18px;height:18px;background:linear-gradient(var(--wood),var(--wood2));box-shadow:0 8px 14px rgba(0,0,0,.35);border-radius:2px}
+.shelf+.shelf{margin-top:34px}
+.case{border-left:10px solid var(--wood2);border-right:10px solid var(--wood2);border-top:12px solid var(--wood);border-radius:4px 4px 0 0;padding-bottom:18px;box-shadow:inset 0 10px 18px rgba(0,0,0,.35)}
+.spine{flex:none;border:0;padding:10px 0 8px;border-radius:3px 3px 1px 1px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;box-shadow:inset 3px 0 0 rgba(255,255,255,.12),inset -4px 0 0 rgba(0,0,0,.22),0 2px 4px rgba(0,0,0,.3);transition:transform .15s}
+.spine:hover,.spine:focus-visible{transform:translateY(-8px)}
+.spine .t{writing-mode:vertical-rl;font:700 15px/1.1 var(--serif);letter-spacing:1px;overflow:hidden;max-height:calc(100% - 34px)}
+.spine .m{font-size:13px;font-weight:700;opacity:.92}
+.spine .band{width:100%;height:6px;background:rgba(0,0,0,.18);border-top:1px solid rgba(255,255,255,.2)}
+.face{flex:none;border:0;padding:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .15s}
+.face:hover,.face:focus-visible{transform:translateY(-6px)}
+.face .cov{width:84px;height:124px;font-size:14px}
+.face .m{font-size:13px;font-weight:700;color:var(--brass);min-height:18px}
+img.cov{object-fit:cover;writing-mode:horizontal-tb;padding:0;background:#ccc}
+.covbtn{display:flex;align-items:center;gap:12px;margin-top:14px;border:1px dashed #C9BDA6;border-radius:14px;padding:10px;background:#fff;width:100%;color:var(--pink);font-size:15px;font-weight:600;text-align:start}
+.covbtn .cov{width:48px;height:72px;font-size:12px}
+.empty{text-align:center;padding:40px 10px;color:var(--mute)}
+.empty b{display:block;font:700 22px/1.3 var(--serif);color:var(--ink);margin-bottom:6px}
+.desk{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-bottom:26px}
+.card{display:flex;gap:14px;text-align:start;align-items:stretch;padding:14px;border-radius:16px;border:0;background:var(--paper);color:var(--pink);width:100%}
+.cov{width:56px;height:84px;border-radius:3px 6px 6px 3px;flex:none;box-shadow:inset 4px 0 0 rgba(0,0,0,.2),0 4px 8px rgba(0,0,0,.2);display:grid;place-items:center;font:700 13px/1.1 var(--serif);writing-mode:vertical-rl;overflow:hidden;padding:4px 0}
+.card .ti{font:700 18px/1.3 var(--serif)}
+.card .au{font-size:14px;color:#6B6152}
+.bar{height:8px;border-radius:4px;background:#E2D8C6;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:#2F6B58;border-radius:4px}
+.pg{display:flex;justify-content:space-between;font-size:13px;color:#5B5245;margin-top:6px}
+.fab{position:fixed;right:max(20px,calc(50% - 480px));bottom:28px;height:56px;padding:0 22px 0 18px;border-radius:28px;border:0;background:var(--brass);color:#2A2218;font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px;box-shadow:0 8px 20px rgba(0,0,0,.35);z-index:5}
+.note{font-size:13px;color:var(--mute);margin-top:22px;text-align:center}
+</style>
+<main id="main"><div class="empty"><b>書架準備緊</b>等一等…</div></main>
+<button class="fab" id="addBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>加書</button>
+
+<style>
+.scrim{position:fixed;inset:0;background:rgba(10,16,14,.55);z-index:10;display:none;align-items:flex-end;justify-content:center}
+.scrim.on{display:flex}
+.sheet{width:100%;max-width:560px;max-height:92vh;overflow-y:auto;background:var(--paper);color:var(--pink);border-radius:22px 22px 0 0;padding:10px 20px 28px;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+@media(min-width:700px){.scrim{align-items:center}.sheet{border-radius:22px}}
+.grab{width:40px;height:5px;border-radius:3px;background:#CFC5B3;margin:0 auto 6px}
+.sh{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.sh h2{font:700 19px/1.2 var(--serif);margin:0}
+.lnk{border:0;background:none;color:#2F6B58;font-size:17px;min-height:44px;padding:0 4px;font-weight:600}
+.fld{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.fld label,.lbl{font-size:13px;font-weight:600;color:#6B6152}
+.fld input,.fld textarea{border:1px solid #DDD2BF;background:#fff;border-radius:12px;padding:11px 12px;font-size:16px;color:var(--pink);width:100%}
+.fld textarea{min-height:96px;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.opt{flex:1;height:42px;border-radius:11px;border:1px solid #DDD2BF;background:#fff;color:var(--pink);font-weight:600;font-size:15px}
+.opt[aria-pressed=true]{background:#2F6B58;border-color:#2F6B58;color:#fff}
+.go{width:100%;height:50px;border:0;border-radius:14px;background:#2F6B58;color:#fff;font-size:17px;font-weight:700;margin-top:20px}
+.alt{width:100%;height:46px;border:0;border-radius:14px;background:#EAE1D0;color:var(--pink);font-size:16px;font-weight:600;margin-top:10px}
+.del{width:100%;height:44px;border:0;background:none;color:#A2352B;font-size:15px;font-weight:600;margin-top:6px}
+.stars{display:flex;gap:4px}
+.stars button{width:46px;height:46px;border:0;background:none;padding:0;display:grid;place-items:center}
+.big{display:flex;gap:16px;align-items:center;margin-top:6px}
+.big .cov{width:70px;height:104px;font-size:14px}
+.big .ti{font:700 21px/1.3 var(--serif)}
+.meta{font-size:13px;color:#6B6152;margin-top:4px}
+.hint{font-size:13px;color:#6B6152;margin-top:8px}
+</style>
+<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" id="sheet"></div></div>
+
+<script>
+{
+const KEY='mylib-books-v1';
+const COLORS=[['#7A2E2E','#F3E6D2'],['#2F5D50','#F3E6D2'],['#24395C','#EADFC8'],['#B8862B','#2A2218'],['#5B3A5E','#F1E4D6'],['#2C6A6E','#F3E6D2'],['#6B6A2C','#F5EBD3'],['#A4532C','#F7E9D6'],['#3B4452','#EADFC8'],['#D8C8A4','#3A2A1C'],['#8C5A3C','#F6E9D6'],['#4E6B3A','#F3E8D2']];
+let books=[],tab='want',filt='all',q='',dbx=null,uid=null,cloud=false,ready=false,pendingDel=null,view='spine',newCover='';
+try{if(localStorage.getItem('mylib-view')==='cover')view='cover'}catch(e){}
+const okCover=c=>typeof c==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(c)&&c.length<300000;
+function covHTML(b,extra=''){
+  if(okCover(b.cover))return `<img class="cov" src="${b.cover}" alt="" ${extra}>`;
+  const L=look(b);return `<span class="cov" style="background:${L.bg};color:${L.fg}" ${extra}>${esc([...b.title].slice(0,7).join(''))}</span>`;
+}
+function pickCover(cb){
+  const inp=document.createElement('input');inp.type='file';inp.accept='image/*';
+  inp.onchange=()=>{const f=inp.files&&inp.files[0];if(!f)return;const url=URL.createObjectURL(f);const im=new Image();
+    im.onload=()=>{const W=300,H=450,s=Math.max(W/im.width,H/im.height);const cv=document.createElement('canvas');cv.width=W;cv.height=H;
+      const x=cv.getContext('2d');const w=im.width*s,h=im.height*s;x.drawImage(im,(W-w)/2,(H-h)/2,w,h);URL.revokeObjectURL(url);
+      let qy=.75,d=cv.toDataURL('image/jpeg',qy);while(d.length>120000&&qy>.35){qy-=.1;d=cv.toDataURL('image/jpeg',qy)}cb(d)};
+    im.onerror=()=>{URL.revokeObjectURL(url);toast('讀唔到呢張相')};im.src=url};
+  inp.click();
+}
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.codePointAt(0))|0;return Math.abs(h)};
+const look=b=>{const h=hash(b.title+b.id);const c=COLORS[h%COLORS.length];return{bg:c[0],fg:c[1],h:170+(h>>4)%46,w:Math.min(58,34+[...b.title].length*2+(h>>8)%6)}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmt=s=>{if(!s)return'';const p=s.split('-');return (+p[1])+'月'+(+p[2])+'日'};
+const star=(on,s=28)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" fill="${on?'#D9A43A':'#DDD2BF'}"/></svg>`;
+
+function loadLocal(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(books))}catch(e){}}
+async function put(b){
+  const i=books.findIndex(x=>x.id===b.id);if(i<0)books.push(b);else books[i]=b;saveLocal();render();
+  if(cloud){try{await dbx.doc('data/users/'+uid+'/'+b.id).set(b)}catch(e){toast('未能同步，已存喺呢部機')}}
+}
+async function remove(id){
+  books=books.filter(x=>x.id!==id);saveLocal();render();
+  if(cloud){try{await dbx.doc('data/users/'+uid+'/'+id).delete()}catch(e){}}
+}
+function toast(t){$('sub').textContent=t}
+
+function counts(){const c={want:0,buy:0,reading:0,done:0};books.forEach(b=>c[b.status]++);return c}
+function subline(){
+  if(!ready)return;
+  const c=counts();
+  $('sub').textContent=`${books.length} 本書 · 待讀 ${c.want+c.buy}（想買 ${c.buy}） · 讀緊 ${c.reading} · 讀完 ${c.done}`;
+}
+function list(){
+  const s=q.trim().toLowerCase();
+  return books.filter(b=>{
+    if(tab==='want'){if(!(b.status==='want'||b.status==='buy'))return false;if(filt!=='all'&&b.status!==filt)return false}
+    else if(b.status!==tab)return false;
+    return !s||(b.title+' '+(b.author||'')).toLowerCase().includes(s);
+  }).sort((a,b)=>(b.finished||b.started||b.added||'').localeCompare(a.finished||a.started||a.added||''));
+}
+function spineHTML(b){
+  const L=look(b);let m='';
+  if(b.status==='buy')m='買';
+  if(b.status==='done'&&b.rating)m='★'+b.rating;
+  return `<button class="spine" data-id="${esc(b.id)}" style="height:${L.h}px;width:${L.w}px;background:${L.bg};color:${L.fg}" aria-label="${esc(b.title)}${b.author?'，'+esc(b.author):''}"><span class="t">${esc(b.title)}</span><span style="display:flex;flex-direction:column;align-items:center;gap:4px;width:100%"><span class="m">${m}</span><span class="band"></span></span></button>`;
+}
+function faceHTML(b){
+  const m=b.status==='done'&&b.rating?'★'.repeat(b.rating):b.status==='buy'?'想買':'';
+  return `<button class="face" data-id="${esc(b.id)}" aria-label="${esc(b.title)}${b.author?'，'+esc(b.author):''}">${covHTML(b)}<span class="m">${m}</span></button>`;
+}
+function shelves(arr){
+  const box=$('main');const W=Math.min(box.clientWidth,1000)-40-28-20;const fc=view==='cover';
+  const rows=[[]];let x=0;
+  arr.forEach(b=>{const w=fc?94:look(b).w+3;if(x+w>W&&rows.at(-1).length){rows.push([]);x=0}rows.at(-1).push(b);x+=w});
+  if(rows.length<2)rows.push([]);
+  return `<div class="case">${rows.map(r=>`<div class="shelf" style="gap:${fc?10:3}px">${r.map(fc?faceHTML:spineHTML).join('')}</div>`).join('')}</div>`;
+}
+function cardHTML(b){
+  const L=look(b);const p=b.pages?Math.min(100,Math.round((b.page||0)/b.pages*100)):0;
+  return `<button class="card" data-id="${esc(b.id)}">${covHTML(b)}<span style="flex:1;display:flex;flex-direction:column"><span class="ti">${esc(b.title)}</span><span class="au">${esc(b.author||'')}</span><span style="margin-top:auto">${b.pages?`<span class="bar"><i style="width:${p}%"></i></span><span class="pg"><span>第 ${b.page||0} / ${b.pages} 頁</span><span>${p}%</span></span>`:`<span class="pg"><span>${b.started?'由 '+fmt(b.started)+' 開始':'撳入去記低頁數'}</span></span>`}</span></span></button>`;
+}
+function render(){
+  subline();
+  document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===tab));
+  document.querySelectorAll('#chips button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===filt));
+  $('chips').style.display=tab==='want'?'flex':'none';
+  $('vt').style.display=tab==='reading'?'none':'flex';
+  document.querySelectorAll('#vt button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===view));
+  if(!ready)return;
+  const arr=list();let h='';
+  if(tab==='done'){
+    const y=String(new Date().getFullYear());const yr=books.filter(b=>b.status==='done'&&(b.finished||'').startsWith(y));
+    const rated=books.filter(b=>b.status==='done'&&b.rating);
+    const avg=rated.length?(rated.reduce((s,b)=>s+b.rating,0)/rated.length).toFixed(1):'–';
+    const pg=yr.reduce((s,b)=>s+(+b.pages||0),0);
+    h+=`<div class="stats"><div class="stat"><b>${yr.length}</b><span>今年讀完</span></div><div class="stat"><b>${pg.toLocaleString()}</b><span>今年頁數</span></div><div class="stat"><b>${avg}</b><span>平均評分</span></div></div>`;
+  }
+  if(!arr.length){
+    const msg={want:['書架仲係空嘅','喺Threads睇到想讀嘅書，撳右下角「加書」放上嚟'],reading:['書桌上面冇書','喺待讀撳一本書，再撳「開始讀」'],done:['仲未有讀完嘅書','讀完一本記得畀星同寫兩句']}[tab];
+    h+=q?`<div class="empty"><b>搵唔到「${esc(q)}」</b>試吓第二個字</div>`:`<div class="empty"><b>${msg[0]}</b>${msg[1]}</div>`+(tab==='reading'?'':shelves([]));
+  }else if(tab==='reading'){
+    h+=`<div class="desk">${arr.map(cardHTML).join('')}</div>`;
+  }else h+=shelves(arr);
+  if(!cloud)h+=`<p class="note">書單暫時只存喺呢部機。用「備份」可以複製出嚟。</p>`;
+  $('main').innerHTML=h;
+}
+
+function open(html){$('sheet').innerHTML=html;$('scrim').classList.add('on');setTimeout(()=>$('sheet').querySelector('input,textarea,button.lnk')?.focus(),60)}
+function close(){$('scrim').classList.remove('on');pendingDel=null}
+
+function addSheet(){
+  open(`<div class="grab"></div><div class="sh"><button class="lnk" data-a="close">取消</button><h2 id="shT">加書</h2><span style="width:44px"></span></div>
+  <form id="addF"><div class="fld"><label for="fT">書名</label><input id="fT" required autocomplete="off" placeholder="例如：原子習慣"></div>
+  <div class="fld"><label for="fA">作者（可以唔填）</label><input id="fA" autocomplete="off"></div>
+  <button type="button" class="covbtn" id="fC"><span class="cov" style="background:#E2D8C6;color:#6B6152">封面</span><span>加封面相（可以唔加）<br><span style="font-weight:400;font-size:13px;color:#6B6152">揀相簿、截圖或者即刻影</span></span></button>
+  <div class="fld"><span class="lbl">放去</span><div class="row" id="fS"><button type="button" class="opt" data-s="want" aria-pressed="true">想讀</button><button type="button" class="opt" data-s="buy" aria-pressed="false">想買</button><button type="button" class="opt" data-s="reading" aria-pressed="false">而家讀緊</button></div></div>
+  <div class="fld"><label for="fP">總頁數（可以唔填）</label><input id="fP" type="number" inputmode="numeric" min="1"></div>
+  <div class="fld"><span class="lbl">喺邊度見到</span><div class="row" id="fSrc"><button type="button" class="opt" data-v="Threads" aria-pressed="true">Threads</button><button type="button" class="opt" data-v="朋友推介" aria-pressed="false">朋友推介</button><button type="button" class="opt" data-v="書店" aria-pressed="false">書店</button></div></div>
+  <button class="go" type="submit">加入書架</button></form>`);
+  const pick=(box)=>box.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;box.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',o===b))});
+  pick($('fS'));pick($('fSrc'));newCover='';
+  $('fC').addEventListener('click',()=>pickCover(d=>{newCover=d;$('fC').querySelector('.cov').outerHTML=`<img class="cov" src="${d}" alt="">`;$('fC').lastElementChild.firstChild.textContent='換過另一張'}));
+  $('addF').addEventListener('submit',e=>{
+    e.preventDefault();const t=$('fT').value.trim();if(!t)return;
+    const st=$('fS').querySelector('[aria-pressed=true]').dataset.s;
+    const b={id:'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:t,author:$('fA').value.trim(),status:st,pages:+$('fP').value||0,page:0,rating:0,review:'',source:$('fSrc').querySelector('[aria-pressed=true]').dataset.v,added:today()};
+    if(okCover(newCover))b.cover=newCover;newCover='';
+    if(st==='reading')b.started=today();
+    put(b);close();tab=st==='buy'?'want':st;render();
+  });
+}
+
+function bookSheet(id){
+  const b=books.find(x=>x.id===id);if(!b)return;const L=look(b);
+  const st={want:'想讀',buy:'想買',reading:'閱讀中',done:'完讀'}[b.status];
+  let body='';
+  if(b.status==='want'||b.status==='buy'){
+    body=`<div class="fld"><span class="lbl">清單</span><div class="row"><button class="opt" data-a="to" data-s="want" aria-pressed="${b.status==='want'}">想讀</button><button class="opt" data-a="to" data-s="buy" aria-pressed="${b.status==='buy'}">想買</button></div></div>
+    <button class="go" data-a="start">開始讀</button>`;
+  }else if(b.status==='reading'){
+    body=`<div class="row" style="margin-top:6px"><div class="fld" style="flex:1"><label for="pNow">讀到第幾頁</label><input id="pNow" type="number" inputmode="numeric" min="0" value="${+b.page||0}"></div><div class="fld" style="flex:1"><label for="pAll">總頁數</label><input id="pAll" type="number" inputmode="numeric" min="1" value="${+b.pages||''}"></div></div>
+    <button class="go" data-a="savep">更新頁數</button><button class="alt" data-a="finish">讀完啦</button>`;
+  }else{
+    body=`<div class="fld"><span class="lbl">評分</span><div class="stars" id="stars">${[1,2,3,4,5].map(n=>`<button data-a="rate" data-n="${n}" aria-label="${n} 粒星" aria-pressed="${n<=b.rating}">${star(n<=b.rating,34)}</button>`).join('')}</div></div>
+    <div class="fld"><label for="rev">短評</label><textarea id="rev" placeholder="讀完有咩感覺？">${esc(b.review||'')}</textarea></div>
+    <button class="go" data-a="saver">儲存</button><button class="alt" data-a="reread">再讀多次</button>`;
+  }
+  open(`<div class="grab"></div><div class="sh"><span style="width:44px"></span><h2 id="shT">${st}</h2><button class="lnk" data-a="close">完成</button></div>
+  <div class="big"><button data-a="cover" aria-label="${okCover(b.cover)?'換封面':'加封面'}" style="border:0;padding:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;flex:none">${covHTML(b)}<span style="font-size:13px;font-weight:600;color:#2F6B58">${okCover(b.cover)?'換封面':'加封面'}</span></button><div><div class="ti">${esc(b.title)}</div><div class="au" style="color:#6B6152">${esc(b.author||'')}</div>
+  <div class="meta">${[b.source?'來自 '+esc(b.source):'',b.added?fmt(b.added)+' 加入':'',b.started?fmt(b.started)+' 開始':'',b.finished?fmt(b.finished)+' 讀完':''].filter(Boolean).join(' · ')}</div></div></div>
+  ${body}<button class="del" data-a="del">由書架移除</button>`);
+  $('sheet').dataset.id=id;
+}
+
+$('sheet').addEventListener('click',e=>{
+  const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a;
+  if(a==='close')return close();
+  const id=$('sheet').dataset.id;const b={...books.find(x=>x.id===id)};if(!b.id)return;
+  if(a==='cover'){pickCover(d=>{const c={...books.find(x=>x.id===id)};c.cover=d;put(c);bookSheet(id)});return}
+  if(a==='to'){b.status=t.dataset.s;put(b);bookSheet(id)}
+  if(a==='start'){b.status='reading';b.started=today();put(b);close();tab='reading';render()}
+  if(a==='savep'){b.page=Math.max(0,+$('pNow').value||0);b.pages=+$('pAll').value||0;if(b.pages&&b.page>b.pages)b.page=b.pages;put(b);close()}
+  if(a==='finish'){b.status='done';b.finished=today();if(b.pages)b.page=b.pages;put(b);tab='done';render();bookSheet(id)}
+  if(a==='rate'){const n=+t.dataset.n;$('stars').querySelectorAll('button').forEach(s=>{const on=+s.dataset.n<=n;s.setAttribute('aria-pressed',on);s.innerHTML=star(on,34)});$('stars').dataset.n=n}
+  if(a==='saver'){const n=+($('stars').dataset.n||b.rating||0);b.rating=n;b.review=$('rev').value.trim();put(b);close()}
+  if(a==='reread'){b.status='reading';b.started=today();b.page=0;put(b);close();tab='reading';render()}
+  if(a==='del'){if(pendingDel===id){remove(id);close()}else{pendingDel=id;t.textContent='再撳一次確認移除'}}
+});
+
+function backupSheet(){
+  open(`<div class="grab"></div><div class="sh"><span style="width:44px"></span><h2 id="shT">備份同匯入</h2><button class="lnk" data-b="close">完成</button></div>
+  <p class="hint">${cloud?'你嘅書單已經同你嘅 Claude 帳戶同步。':'書單暫時只存喺呢部機。'}想另外留一份，可以複製以下內容貼去備忘錄；換機時貼返入嚟就得。</p>
+  <div class="fld"><label for="bk">書單資料</label><textarea id="bk" style="min-height:140px;font-size:13px">${esc(JSON.stringify(books))}</textarea></div>
+  <button class="go" data-b="copy">複製</button><button class="alt" data-b="imp">用上面嘅內容匯入</button><p class="hint" id="bkMsg"></p>`);
+}
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('[data-b]');if(!t)return;const a=t.dataset.b;
+  if(a==='close')return close();
+  if(a==='copy'){try{await navigator.clipboard.writeText($('bk').value);$('bkMsg').textContent='複製咗'}catch(err){$('bk').select();$('bkMsg').textContent='撳住文字揀「全選」再複製'}}
+  if(a==='imp'){try{const arr=JSON.parse($('bk').value);if(!Array.isArray(arr))throw 0;let n=0;for(const x of arr){if(x&&x.id&&x.title&&['want','buy','reading','done'].includes(x.status)&&!books.some(b=>b.id===x.id)){await put({id:String(x.id),title:String(x.title),author:String(x.author||''),status:x.status,pages:+x.pages||0,page:+x.page||0,rating:Math.min(5,+x.rating||0),review:String(x.review||''),source:String(x.source||''),added:String(x.added||''),started:String(x.started||''),finished:String(x.finished||''),...(okCover(x.cover)?{cover:x.cover}:{})});n++}}$('bkMsg').textContent=`匯入咗 ${n} 本新書`}catch(err){$('bkMsg').textContent='內容格式唔啱，匯入唔到'}}
+});
+
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;location.hash=tab;render()});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;render()});
+$('vt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;try{localStorage.setItem('mylib-view',view)}catch(err){}render()});
+$('q').addEventListener('input',e=>{q=e.target.value;render()});
+$('main').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)bookSheet(b.dataset.id)});
+$('addBtn').addEventListener('click',addSheet);
+$('backupBtn').addEventListener('click',backupSheet);
+$('scrim').addEventListener('click',e=>{if(e.target===$('scrim'))close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('scrim').classList.contains('on'))close()});
+const ro=new ResizeObserver(()=>{if(ready&&tab!=='reading')render()});ro.observe($('main'));
+const h0=location.hash.slice(1);if(['want','reading','done'].includes(h0))tab=h0;
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['want','reading','done'].includes(h)){tab=h;render()}});
+
+books=loadLocal();
+const fallback=setTimeout(()=>{if(!ready){ready=true;render()}},10000);
+render();
+(async()=>{
+  try{
+    const c=window.claude;if(!c||!c.use)throw 0;
+    const [d,u]=await Promise.all([c.use('db'),c.use('user')]);
+    if(!d||!u)throw 0;
+    uid=await u.id();if(!uid)throw 0;dbx=d;
+    d.collection('data/users/'+uid).onSnapshot(snap=>{
+      if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length&&!ready)return;
+      cloud=true;books=snap.docs.map(s=>({...s.data()}));saveLocal();
+      clearTimeout(fallback);ready=true;render();
+    },()=>{clearTimeout(fallback);ready=true;render()});
+  }catch(e){clearTimeout(fallback);ready=true;render()}
+})();
+}
+</script>
+</body>
+</html>
