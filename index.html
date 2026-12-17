@@ -2,9 +2,17 @@
 <html lang="zh-Hant-HK">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>我的書房</title>
 <meta name="claude:search" content="A personal reading tracker styled as a grand fantasy library at night: tall gothic windows with moonlight, candle glow, and carved, gilded bookcases holding leather-bound spines. Keep a to-read and to-buy list, track books in progress with page counts, and give finished books a five-star rating and a short review. Books can carry a cover photo and be shown face-out. Similar to Goodreads shelves or a reading log.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="theme-color" content="#0E1222">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="我的書房">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
 <style>
@@ -52,7 +60,7 @@ button{cursor:pointer}
 </div>
 
 <style>
-header{max-width:1000px;margin:0 auto;padding:34px 20px 6px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+header{max-width:1000px;margin:0 auto;padding:calc(34px + env(safe-area-inset-top)) 20px 6px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 :lang(en) h1{font-family:var(--cin);letter-spacing:1px}
 .lat{font:500 13px/1 var(--cin);letter-spacing:3px;color:var(--gold);opacity:.85}
 h1{font:900 46px/1.05 var(--serif);margin:8px 0 0;letter-spacing:4px;filter:drop-shadow(0 2px 10px rgba(230,195,115,.35))}
@@ -138,7 +146,7 @@ img.cov{object-fit:cover;writing-mode:horizontal-tb;padding:0;background:#ccc}
 .bar{display:block;height:8px;border-radius:4px;background:#D9C59C;overflow:hidden;margin-top:8px;box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#A8802F,#E6C373);border-radius:4px}
 .pg{display:flex;justify-content:space-between;font-size:13px;color:#5B4630;margin-top:6px}
-.fab{position:fixed;right:max(20px,calc(50% - 480px));bottom:28px;height:58px;padding:0 24px 0 18px;border-radius:29px;border:1px solid #FFF0C4;background:linear-gradient(180deg,#F6DE9C,#C9A24F 60%,#A8802F);color:#2B1D12;font:700 17px/1 var(--serif);letter-spacing:2px;display:flex;align-items:center;gap:8px;box-shadow:0 0 0 3px rgba(44,23,12,.9),0 10px 24px rgba(0,0,0,.55),0 0 30px rgba(230,195,115,.35);z-index:5}
+.fab{position:fixed;right:max(20px,calc(50% - 480px));bottom:calc(28px + env(safe-area-inset-bottom));height:58px;padding:0 24px 0 18px;border-radius:29px;border:1px solid #FFF0C4;background:linear-gradient(180deg,#F6DE9C,#C9A24F 60%,#A8802F);color:#2B1D12;font:700 17px/1 var(--serif);letter-spacing:2px;display:flex;align-items:center;gap:8px;box-shadow:0 0 0 3px rgba(44,23,12,.9),0 10px 24px rgba(0,0,0,.55),0 0 30px rgba(230,195,115,.35);z-index:5}
 .note{font-size:13px;color:var(--mute);margin-top:26px;text-align:center}
 </style>
 <main id="main"><div class="empty"><b>書架準備緊</b>等一等…</div></main>

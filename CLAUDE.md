@@ -18,6 +18,8 @@
 - 自動封面只接受書名吻合嘅結果，避免配錯封面
 - 設定：語言（廣東話／書面語／English，存喺 localStorage `mylib-lang`）、外觀主題同背景音樂（即將推出）、複製／匯入備份（唔會顯示原始資料）、進階 API key
 
+- 主畫面 icon：`apple-touch-icon.png`（180）、`icon-192.png`、`icon-512.png`；`manifest.json` 設定全螢幕（standalone），頁面有處理 iPhone 瀏海同底部安全區
+
 ## 設計方向
 - 想要 iOS 感，唔要 Android／學生功課感
 - 宏偉奇幻圖書館風格：夜晚拱形大廳、哥德式長窗月光、燭光、拱頂鍍金雕花書櫃、皮革燙金書脊；金色（#E6C373）、酒紅按鈕（#5E1F2A）、羊皮紙彈出視窗
