@@ -208,7 +208,7 @@ function pickCover(cb){
 }
 const $=i=>document.getElementById(i);
 document.addEventListener('error',e=>{const im=e.target;if(im&&im.tagName==='IMG'&&im.dataset.fb!==undefined){const sp=document.createElement('span');sp.className=im.className;sp.style.background=im.dataset.bg;sp.style.color=im.dataset.fg;sp.textContent=im.dataset.fb;im.replaceWith(sp)}},true);
-let lastErr='';
+let lastErr='',gErr='';
 const myKey=()=>{try{return localStorage.getItem('mylib-gbkey')||''}catch(e){return''}};
 const gkey=()=>myKey()||GB_KEY;
 const dedupe=arr=>{const seen=new Set();return arr.filter(x=>{const k=x.title+'|'+x.author;if(!x.title||seen.has(k))return false;seen.add(k);return true})};
@@ -230,7 +230,7 @@ async function ol(query,signal){
 }
 async function searchBooks(query,signal,plain){
   let g=null,eg=null,o=null,eo=null;
-  try{g=await gb(query,signal)}catch(e){if(e.name==='AbortError')throw e;eg=e}
+  try{g=await gb(query,signal);gErr=''}catch(e){if(e.name==='AbortError')throw e;eg=e;gErr=e.st?`Google Books 回應錯誤（${e.st}）`:'連唔到 Google Books'}
   if(g&&g.some(x=>x.img)){lastErr='';return dedupe(g)}
   try{o=await ol(plain||query,signal)}catch(e){if(e.name==='AbortError')throw e;eo=e}
   if(!g&&!o){const st=(eg&&eg.st)||(eo&&eo.st);lastErr=st?`書庫回應錯誤（${st}）`:'連唔到書庫';const e=new Error(lastErr);e.net=!st;throw e}
@@ -238,14 +238,16 @@ async function searchBooks(query,signal,plain){
 }
 function errMsg(){
   if(apiDown)return '連唔到書庫。Claude 連結版本用唔到自動搵書，要用 GitHub Pages 版。';
-  if(lastErr)return lastErr+'。Google Books 冇 API key 時好易俾佢限制，可以喺右上角「備份同設定」加一個免費 key，或者喺 index.html 頂部嘅 GB_KEY 加預設 key。';
+  const m=lastErr||gErr;if(!m)return '';
+  if(gkey())return m+'（已經用緊 API key）。新 key 有時要等幾分鐘先生效；如果一直都係咁，檢查 Google Cloud 嘅網站限制同 Books API 有冇開。';
+  if(m)return m+'。Google Books 冇 API key 時好易俾佢限制，可以喺右上角「備份同設定」加一個免費 key，或者喺 index.html 頂部嘅 GB_KEY 加預設 key。';
   return '';
 }
 async function autoCover(b){
   try{const plain=b.title+(b.author?' '+b.author:'');
     const res=await searchBooks('intitle:'+b.title+(b.author?' inauthor:'+b.author:''),undefined,plain);
     let hit=res.find(x=>x.img);if(!hit&&b.author)hit=(await searchBooks(b.title,undefined,b.title)).find(x=>x.img);
-    if(!hit)return 'none';const cur=books.find(x=>x.id===b.id);if(!cur||hasCov(cur))return 'ok';await put({...cur,coverUrl:hit.img,pages:cur.pages||hit.pages});return 'ok'}
+    if(!hit)return gErr?'err':'none';const cur=books.find(x=>x.id===b.id);if(!cur||hasCov(cur))return 'ok';await put({...cur,coverUrl:hit.img,pages:cur.pages||hit.pages});return 'ok'}
   catch(e){if(e.net)apiDown=true;return 'err'}
 }
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -351,7 +353,7 @@ function addSheet(){
     sugTimer=setTimeout(async()=>{
       sugAbort=new AbortController();
       try{sugList=(await searchBooks(v,sugAbort.signal)).slice(0,6)}catch(err){if(err.name!=='AbortError'){if(err.net)apiDown=true;showApiHint();hideSug()}return}
-      showApiHint();
+      showApiHint();if(!gErr&&!lastErr)$('apiHint').hidden=true;
       if(!sugList.length||$('fT').value.trim()!==v){hideSug();return}
       $('sug').innerHTML=sugList.map((x,i)=>`<button type="button" class="sgi" role="option" data-i="${i}">${x.img?`<img src="${esc(x.img)}" alt="" referrerpolicy="no-referrer">`:'<span class="ph"></span>'}<span><b>${esc(x.title)}</b><span>${esc([x.author,x.year].filter(Boolean).join(' · '))}</span></span></button>`).join('');
       $('sug').hidden=false;$('fT').setAttribute('aria-expanded','true');
