@@ -58,7 +58,10 @@ h1{font:900 46px/1.05 var(--serif);margin:8px 0 0;letter-spacing:4px;filter:drop
 .orn{display:flex;align-items:center;gap:10px;margin-top:10px;color:var(--gold)}
 .orn i{height:1px;width:46px;background:linear-gradient(90deg,transparent,var(--gold))}
 .orn i:last-child{background:linear-gradient(90deg,var(--gold),transparent)}
-.sub{color:var(--mute);font-size:14px;margin-top:8px}
+.sub{color:var(--mute);font-size:13px;margin-top:10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.sub span{display:inline-flex;align-items:baseline;gap:4px}
+.sub b{font:700 18px/1 var(--cin);color:var(--gold)}
+.sub i{width:5px;height:5px;background:var(--gold2);transform:rotate(45deg);align-self:center}
 .ib{width:46px;height:46px;border-radius:23px;border:1px solid rgba(230,195,115,.55);background:rgba(20,14,10,.55);color:var(--gold);display:grid;place-items:center;flex:none;margin-top:6px}
 nav.seg{max-width:1000px;margin:16px auto 0;padding:0 20px}
 .segc{display:flex;padding:4px;border-radius:14px;background:linear-gradient(#2C170C,#1A0D06);border:1px solid rgba(230,195,115,.45);box-shadow:inset 0 1px 0 rgba(255,230,170,.15),0 6px 16px rgba(0,0,0,.4)}
@@ -167,6 +170,13 @@ img.cov{object-fit:cover;writing-mode:horizontal-tb;padding:0;background:#ccc}
 .big .ti{font:700 22px/1.3 var(--serif)}
 .meta{font-size:13px;color:#6B5639;margin-top:4px}
 .hint{font-size:13px;color:#6B5639;margin-top:8px}
+.sug{border:1px solid #C9A24F;border-radius:12px;background:#FFFBF0;overflow:hidden;box-shadow:0 10px 24px rgba(60,35,10,.18)}
+.sgi{display:flex;gap:12px;align-items:center;width:100%;min-height:64px;padding:8px 12px;border:0;border-bottom:1px solid #EADCBC;background:none;text-align:start;color:var(--pink)}
+.sgi:last-child{border-bottom:0}
+.sgi:hover,.sgi:focus-visible{background:#F6E8C8}
+.sgi img,.sgi .ph{width:34px;height:50px;object-fit:cover;border-radius:2px 4px 4px 2px;flex:none;background:#D9C59C;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.sgi b{display:block;font:700 15px/1.3 var(--serif)}
+.sgi b+span{display:block;font-size:13px;color:#6B5639}
 </style>
 <div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" id="sheet"></div></div>
 
@@ -174,12 +184,16 @@ img.cov{object-fit:cover;writing-mode:horizontal-tb;padding:0;background:#ccc}
 {
 const KEY='mylib-books-v1';
 const COLORS=[['#6E1F2A','#F3DFA8'],['#1E5A46','#F3DFA8'],['#1F2E57','#EBD49A'],['#9A6A1F','#2A1A0C'],['#4E2A55','#F1DDB0'],['#1D4F55','#F3DFA8'],['#4F4E20','#F5E6BE'],['#8A3A1E','#F7E2B8'],['#2C3242','#E6C98A'],['#D9C49A','#3A2416'],['#6B3F25','#F6E2B4'],['#2F4A26','#F0DCA4']];
-let books=[],tab='want',filt='all',q='',dbx=null,uid=null,cloud=false,ready=false,pendingDel=null,view='spine',newCover='';
+let books=[],tab='want',filt='all',q='',dbx=null,uid=null,cloud=false,ready=false,pendingDel=null,view='spine',newCover='',newCoverUrl='',apiDown=false,sugAbort=null,sugTimer=0,sugList=[];
 try{if(localStorage.getItem('mylib-view')==='cover')view='cover'}catch(e){}
 const okCover=c=>typeof c==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(c)&&c.length<300000;
+const okUrl=u=>typeof u==='string'&&u.length<700&&/^https:\/\/(books\.google\.com|books\.googleusercontent\.com|covers\.openlibrary\.org)\/[^\s"'<>]+$/.test(u);
+const hasCov=b=>okCover(b.cover)||okUrl(b.coverUrl);
 function covHTML(b,extra=''){
   if(okCover(b.cover))return `<img class="cov" src="${b.cover}" alt="" ${extra}>`;
-  const L=look(b);return `<span class="cov" style="background:${L.bg};color:${L.fg}" ${extra}>${esc([...b.title].slice(0,7).join(''))}</span>`;
+  const L=look(b);
+  if(okUrl(b.coverUrl))return `<img class="cov" src="${esc(b.coverUrl)}" alt="" referrerpolicy="no-referrer" data-fb="${esc([...b.title].slice(0,7).join(''))}" data-bg="${L.bg}" data-fg="${L.fg}" ${extra}>`;
+  return `<span class="cov" style="background:${L.bg};color:${L.fg}" ${extra}>${esc([...b.title].slice(0,7).join(''))}</span>`;
 }
 function pickCover(cb){
   const inp=document.createElement('input');inp.type='file';inp.accept='image/*';
@@ -191,6 +205,21 @@ function pickCover(cb){
   inp.click();
 }
 const $=i=>document.getElementById(i);
+document.addEventListener('error',e=>{const im=e.target;if(im&&im.tagName==='IMG'&&im.dataset.fb!==undefined){const sp=document.createElement('span');sp.className=im.className;sp.style.background=im.dataset.bg;sp.style.color=im.dataset.fg;sp.textContent=im.dataset.fb;im.replaceWith(sp)}},true);
+async function searchBooks(query,signal){
+  const r=await fetch('https://www.googleapis.com/books/v1/volumes?maxResults=8&printType=books&q='+encodeURIComponent(query),{signal});
+  if(!r.ok)throw new Error('http');
+  const j=await r.json();const seen=new Set();
+  return (j.items||[]).map(it=>{const v=it.volumeInfo||{};let img=v.imageLinks?(v.imageLinks.thumbnail||v.imageLinks.smallThumbnail||''):'';
+    img=String(img).replace(/^http:/,'https:').replace('&edge=curl','');
+    return{title:String(v.title||''),author:Array.isArray(v.authors)?v.authors.map(String).join('、'):'',pages:Math.max(0,+v.pageCount||0),year:String(v.publishedDate||'').slice(0,4),img:okUrl(img)?img:''}})
+    .filter(x=>{const k=x.title+'|'+x.author;if(!x.title||seen.has(k))return false;seen.add(k);return true});
+}
+async function autoCover(b){
+  try{const res=await searchBooks('intitle:'+b.title+(b.author?' inauthor:'+b.author:''));const hit=res.find(x=>x.img)||(b.author?(await searchBooks(b.title)).find(x=>x.img):null);
+    if(!hit)return false;const cur=books.find(x=>x.id===b.id);if(!cur||hasCov(cur))return true;await put({...cur,coverUrl:hit.img,pages:cur.pages||hit.pages});return true}
+  catch(e){apiDown=true;return false}
+}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.codePointAt(0))|0;return Math.abs(h)};
 const look=b=>{const h=hash(b.title+b.id);const c=COLORS[h%COLORS.length];return{bg:c[0],fg:c[1],h:170+(h>>4)%46,w:Math.min(58,34+[...b.title].length*2+(h>>8)%6)}};
@@ -214,7 +243,7 @@ function counts(){const c={want:0,buy:0,reading:0,done:0};books.forEach(b=>c[b.s
 function subline(){
   if(!ready)return;
   const c=counts();
-  $('sub').textContent=`${books.length} 本書 · 待讀 ${c.want+c.buy}（想買 ${c.buy}） · 讀緊 ${c.reading} · 讀完 ${c.done}`;
+  $('sub').innerHTML=[['想讀',c.want],['想買',c.buy],['讀緊',c.reading],['讀完',c.done]].map(([k,v])=>`<span><b>${v}</b>${k}</span>`).join('<i aria-hidden="true"></i>');
 }
 function list(){
   const s=q.trim().toLowerCase();
@@ -276,23 +305,42 @@ function close(){$('scrim').classList.remove('on');pendingDel=null}
 
 function addSheet(){
   open(`<div class="grab"></div><div class="sh"><button class="lnk" data-a="close">取消</button><h2 id="shT">加書</h2><span style="width:44px"></span></div>
-  <form id="addF"><div class="fld"><label for="fT">書名</label><input id="fT" required autocomplete="off" placeholder="例如：原子習慣"></div>
+  <form id="addF"><div class="fld"><label for="fT">書名</label><input id="fT" required autocomplete="off" placeholder="打書名，會幫你搵" role="combobox" aria-autocomplete="list" aria-controls="sug" aria-expanded="false"><div class="sug" id="sug" role="listbox" aria-label="建議書名" hidden></div><p class="hint" id="apiHint" hidden>呢個版本連唔到書庫，自動搵書同封面要喺 GitHub Pages 或者電腦打開嘅版本先用到。</p></div>
   <div class="fld"><label for="fA">作者（可以唔填）</label><input id="fA" autocomplete="off"></div>
-  <button type="button" class="covbtn" id="fC"><span class="cov" style="background:#E2D8C6;color:#6B6152">封面</span><span>加封面相（可以唔加）<br><span style="font-weight:400;font-size:13px;color:#6B6152">揀相簿、截圖或者即刻影</span></span></button>
+  <button type="button" class="covbtn" id="fC"><span class="cov" style="background:#E2D8C6;color:#6B6152">封面</span><span>封面會自動搵<br><span style="font-weight:400;font-size:13px;color:#6B6152">都可以撳呢度用自己張相</span></span></button>
   <div class="fld"><span class="lbl">放去</span><div class="row" id="fS"><button type="button" class="opt" data-s="want" aria-pressed="true">想讀</button><button type="button" class="opt" data-s="buy" aria-pressed="false">想買</button><button type="button" class="opt" data-s="reading" aria-pressed="false">而家讀緊</button></div></div>
   <div class="fld"><label for="fP">總頁數（可以唔填）</label><input id="fP" type="number" inputmode="numeric" min="1"></div>
   <div class="fld"><span class="lbl">喺邊度見到</span><div class="row" id="fSrc"><button type="button" class="opt" data-v="Threads" aria-pressed="true">Threads</button><button type="button" class="opt" data-v="朋友推介" aria-pressed="false">朋友推介</button><button type="button" class="opt" data-v="書店" aria-pressed="false">書店</button></div></div>
   <button class="go" type="submit">加入書架</button></form>`);
   const pick=(box)=>box.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;box.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',o===b))});
-  pick($('fS'));pick($('fSrc'));newCover='';
-  $('fC').addEventListener('click',()=>pickCover(d=>{newCover=d;$('fC').querySelector('.cov').outerHTML=`<img class="cov" src="${d}" alt="">`;$('fC').lastElementChild.firstChild.textContent='換過另一張'}));
+  pick($('fS'));pick($('fSrc'));newCover='';newCoverUrl='';sugList=[];
+  const setPrev=(src,remote,txt)=>{$('fC').querySelector('.cov').outerHTML=`<img class="cov" src="${esc(src)}" alt=""${remote?' referrerpolicy="no-referrer"':''}>`;$('fC').lastElementChild.firstChild.textContent=txt};
+  const hideSug=()=>{$('sug').hidden=true;$('fT').setAttribute('aria-expanded','false')};
+  const showApiHint=()=>{if(apiDown)$('apiHint').hidden=false};showApiHint();
+  $('fT').addEventListener('input',()=>{
+    newCoverUrl='';clearTimeout(sugTimer);if(sugAbort)sugAbort.abort();const v=$('fT').value.trim();
+    if([...v].length<2||apiDown){hideSug();return}
+    sugTimer=setTimeout(async()=>{
+      sugAbort=new AbortController();
+      try{sugList=(await searchBooks(v,sugAbort.signal)).slice(0,6)}catch(err){if(err.name!=='AbortError'){apiDown=true;showApiHint();hideSug()}return}
+      if(!sugList.length||$('fT').value.trim()!==v){hideSug();return}
+      $('sug').innerHTML=sugList.map((x,i)=>`<button type="button" class="sgi" role="option" data-i="${i}">${x.img?`<img src="${esc(x.img)}" alt="" referrerpolicy="no-referrer">`:'<span class="ph"></span>'}<span><b>${esc(x.title)}</b><span>${esc([x.author,x.year].filter(Boolean).join(' · '))}</span></span></button>`).join('');
+      $('sug').hidden=false;$('fT').setAttribute('aria-expanded','true');
+    },320);
+  });
+  $('sug').addEventListener('click',e=>{const it=e.target.closest('.sgi');if(!it)return;const x=sugList[+it.dataset.i];if(!x)return;
+    $('fT').value=x.title;if(x.author)$('fA').value=x.author;if(x.pages&&!$('fP').value)$('fP').value=x.pages;
+    if(x.img&&!newCover){newCoverUrl=x.img;setPrev(x.img,true,'封面已經搵到')}hideSug();$('fA').focus()});
+  $('fT').addEventListener('keydown',e=>{if(e.key==='Escape')hideSug()});
+  $('fC').addEventListener('click',()=>pickCover(d=>{newCover=d;setPrev(d,false,'用緊你自己張相')}));
   $('addF').addEventListener('submit',e=>{
     e.preventDefault();const t=$('fT').value.trim();if(!t)return;
     const st=$('fS').querySelector('[aria-pressed=true]').dataset.s;
     const b={id:'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:t,author:$('fA').value.trim(),status:st,pages:+$('fP').value||0,page:0,rating:0,review:'',source:$('fSrc').querySelector('[aria-pressed=true]').dataset.v,added:today()};
-    if(okCover(newCover))b.cover=newCover;newCover='';
+    if(okCover(newCover))b.cover=newCover;else if(okUrl(newCoverUrl))b.coverUrl=newCoverUrl;newCover='';newCoverUrl='';
     if(st==='reading')b.started=today();
     put(b);close();tab=st==='buy'?'want':st;render();
+    if(!hasCov(b)&&!apiDown)autoCover(b);
   });
 }
 
@@ -312,9 +360,9 @@ function bookSheet(id){
     <button class="go" data-a="saver">儲存</button><button class="alt" data-a="reread">再讀多次</button>`;
   }
   open(`<div class="grab"></div><div class="sh"><span style="width:44px"></span><h2 id="shT">${st}</h2><button class="lnk" data-a="close">完成</button></div>
-  <div class="big"><button data-a="cover" aria-label="${okCover(b.cover)?'換封面':'加封面'}" style="border:0;padding:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;flex:none">${covHTML(b)}<span style="font-size:13px;font-weight:700;color:#7A2E2E">${okCover(b.cover)?'換封面':'加封面'}</span></button><div><div class="ti">${esc(b.title)}</div><div class="au" style="color:#6B6152">${esc(b.author||'')}</div>
+  <div class="big"><button data-a="cover" aria-label="${hasCov(b)?'換封面':'加封面'}" style="border:0;padding:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;flex:none">${covHTML(b)}<span style="font-size:13px;font-weight:700;color:#7A2E2E">${hasCov(b)?'換封面':'加封面'}</span></button><div><div class="ti">${esc(b.title)}</div><div class="au" style="color:#6B6152">${esc(b.author||'')}</div>
   <div class="meta">${[b.source?'來自 '+esc(b.source):'',b.added?fmt(b.added)+' 加入':'',b.started?fmt(b.started)+' 開始':'',b.finished?fmt(b.finished)+' 讀完':''].filter(Boolean).join(' · ')}</div></div></div>
-  ${body}<button class="del" data-a="del">由書架移除</button>`);
+  ${hasCov(b)?'':`<button class="alt" data-a="autocov">自動搵封面</button><p class="hint" id="acMsg"></p>`}${body}<button class="del" data-a="del">由書架移除</button>`);
   $('sheet').dataset.id=id;
 }
 
@@ -322,7 +370,8 @@ $('sheet').addEventListener('click',e=>{
   const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a;
   if(a==='close')return close();
   const id=$('sheet').dataset.id;const b={...books.find(x=>x.id===id)};if(!b.id)return;
-  if(a==='cover'){pickCover(d=>{const c={...books.find(x=>x.id===id)};c.cover=d;put(c);bookSheet(id)});return}
+  if(a==='cover'){pickCover(d=>{const c={...books.find(x=>x.id===id)};c.cover=d;delete c.coverUrl;put(c);bookSheet(id)});return}
+  if(a==='autocov'){t.disabled=true;t.textContent='搵緊…';autoCover(b).then(ok=>{if(ok)bookSheet(id);else{t.disabled=false;t.textContent='自動搵封面';$('acMsg').textContent=apiDown?'呢個版本連唔到書庫，要喺 GitHub Pages 版先搵到。':'搵唔到呢本書嘅封面，可以撳封面用自己張相。'}});return}
   if(a==='to'){b.status=t.dataset.s;put(b);bookSheet(id)}
   if(a==='start'){b.status='reading';b.started=today();put(b);close();tab='reading';render()}
   if(a==='savep'){b.page=Math.max(0,+$('pNow').value||0);b.pages=+$('pAll').value||0;if(b.pages&&b.page>b.pages)b.page=b.pages;put(b);close()}
@@ -343,7 +392,7 @@ document.addEventListener('click',async e=>{
   const t=e.target.closest('[data-b]');if(!t)return;const a=t.dataset.b;
   if(a==='close')return close();
   if(a==='copy'){try{await navigator.clipboard.writeText($('bk').value);$('bkMsg').textContent='複製咗'}catch(err){$('bk').select();$('bkMsg').textContent='撳住文字揀「全選」再複製'}}
-  if(a==='imp'){try{const arr=JSON.parse($('bk').value);if(!Array.isArray(arr))throw 0;let n=0;for(const x of arr){if(x&&x.id&&x.title&&['want','buy','reading','done'].includes(x.status)&&!books.some(b=>b.id===x.id)){await put({id:String(x.id),title:String(x.title),author:String(x.author||''),status:x.status,pages:+x.pages||0,page:+x.page||0,rating:Math.min(5,+x.rating||0),review:String(x.review||''),source:String(x.source||''),added:String(x.added||''),started:String(x.started||''),finished:String(x.finished||''),...(okCover(x.cover)?{cover:x.cover}:{})});n++}}$('bkMsg').textContent=`匯入咗 ${n} 本新書`}catch(err){$('bkMsg').textContent='內容格式唔啱，匯入唔到'}}
+  if(a==='imp'){try{const arr=JSON.parse($('bk').value);if(!Array.isArray(arr))throw 0;let n=0;for(const x of arr){if(x&&x.id&&x.title&&['want','buy','reading','done'].includes(x.status)&&!books.some(b=>b.id===x.id)){await put({id:String(x.id),title:String(x.title),author:String(x.author||''),status:x.status,pages:+x.pages||0,page:+x.page||0,rating:Math.min(5,+x.rating||0),review:String(x.review||''),source:String(x.source||''),added:String(x.added||''),started:String(x.started||''),finished:String(x.finished||''),...(okCover(x.cover)?{cover:x.cover}:{}),...(okUrl(x.coverUrl)?{coverUrl:x.coverUrl}:{})});n++}}$('bkMsg').textContent=`匯入咗 ${n} 本新書`}catch(err){$('bkMsg').textContent='內容格式唔啱，匯入唔到'}}
 });
 
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;location.hash=tab;render()});
