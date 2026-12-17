@@ -2,6 +2,8 @@
 
 個人書單 web app，圖書館書架風格，iOS 感介面。
 
+website : https://lemmonie.github.io/my-library/ 
+
 - **待讀**：想讀、想買
 - **閱讀中**：頁數進度
 - **完讀**：五星評分同短評，有全年統計
